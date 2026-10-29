@@ -1,0 +1,43 @@
+{
+  "map": [
+    "S.",
+    ".."
+  ],
+  "algorithm": "greedy",
+  "seed": 0,
+  "budget": 40,
+  "reachable": 4,
+  "cleaned": 4,
+  "coverage": 1.0,
+  "moves": 3,
+  "revisits": 0,
+  "complete": true,
+  "completion_moves": 3,
+  "runtime_ms": 0.041800085455179214,
+  "timed_out": false,
+  "optimal": false,
+  "route": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "coverage_trace": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "map": [
+    "S....",
+    "....."
+  ],
+  "algorithm": "exact",
+  "seed": 0,
+  "budget": 100,
+  "reachable": 10,
+  "cleaned": 10,
+  "coverage": 1.0,
+  "moves": 9,
+  "revisits": 0,
+  "complete": true,
+  "completion_moves": 9,
+  "runtime_ms": 1669.4323000265285,
+  "timed_out": false,
+  "optimal": true,
+  "route": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "coverage_trace": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ]
+}
