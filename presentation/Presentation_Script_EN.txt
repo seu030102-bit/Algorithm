@@ -1,0 +1,121 @@
+﻿Robot Vacuum Coverage Planning — English Presentation Script
+
+Target: 18 minutes 55 seconds, 23 slides, including 45-second and 40-second videos.
+Narrate while the videos play. Rehearse once to adjust the pacing.
+Click the map area on slides 11 and 17 to start the embedded videos.
+
+01. Robot Vacuum Coverage Planning
+0:00–0:35 / 35 seconds
+
+Hello. We are Team B3, and our project is about robot vacuum coverage planning. A vacuum must cover a floor, rather than simply reach one destination. We compare several ways to organize that movement, including region decomposition and direction selection. We also consider the time required to turn. Finally, we extend the simulation with a distance sensor and local SLAM, so that we can examine what happens when the robot uses an estimated map instead of a perfect one. All results come from our Python simulation.
+
+02. Research Questions
+0:35–1:20 / 45 seconds
+
+We ask three questions. First, when is it useful to divide a floor into regions before cleaning? Second, is a shorter route necessarily faster? A route with many changes of direction may take longer even if its distance is smaller. Third, if the robot constructs its own imperfect map, does completing the planned route mean that the real floor has been fully cleaned? The first part of this presentation compares cleaning strategies on known maps. The second part introduces position and mapping errors. We changed the original proposal to focus more directly on these robot vacuum behaviors.
+
+03. Connection to Commercial Products
+1:20–2:05 / 45 seconds
+
+Commercial robot vacuums provide the motivation. Roborock explains that its S7 uses a laser together with SLAM for navigation. Other models, such as the Saros 10, combine laser distance sensing with cameras and additional sensors. LiDAR and SLAM are different concepts: LiDAR measures distance, while SLAM estimates the robot's position and the map using observations. Our project uses a simulated distance sensor, rather than a camera. We refer to publicly described product behavior and published ideas. We do not claim that our ICP implementation, path planner, or decomposition algorithm is the same code used by any manufacturer.
+
+04. Robot Body and Cleaning Footprint
+2:05–2:55 / 50 seconds
+
+The floor is represented by a grid with fifteen centimeters between cell centers. The robot has a circular body with an eighteen-centimeter radius and a thirty-six-centimeter cleaning width. These are experimental settings. A center position is not valid just because its cell is empty: the whole body must fit without intersecting a wall. The brush can also clean samples that the robot center never visits. We therefore do not require a visit to every floor cell. The coverage denominator contains the floor samples that the brush can cover from safe positions connected to the starting dock. This is a sampled area model, not a measurement of actual dust removal.
+
+05. Four Cleaning Strategies
+2:55–3:50 / 55 seconds
+
+We compare four strategies. Nearest selects a nearby position that can cover some remaining floor. Whole-map sweep creates horizontal cleaning lanes across the entire map without dividing it into regions. Decomposed sweep divides the movement space where connectivity changes, then sweeps each region. Direction choice keeps the same decomposition but compares several ways to sweep the current region. It considers the axis, lane order, and initial travel direction. The fourth strategy is an extension of the third. Every strategy uses the same robot body, brush footprint, connector search, and cost model. This allows us to attribute differences to route organization rather than different physical assumptions.
+
+06. BFS and Orientation-Aware A*
+3:50–4:40 / 50 seconds
+
+BFS and A-star support the cleaning strategies. BFS identifies connected areas and selects goals that are close in grid steps. A-star connects the current position to a chosen goal. Its state includes row, column, and heading. Heading matters because arriving at the same position from different directions can change the next turn cost. The heuristic uses Manhattan distance multiplied by movement time per step, ignoring obstacles and turns. Importantly, an optimal connection between two selected positions is not an optimal full cleaning tour. The strategy still decides which goals or regions to visit next, and those decisions are heuristic rather than globally optimal.
+
+07. Connectivity-Based Decomposition
+4:40–5:30 / 50 seconds
+
+Our decomposition adapts the boustrophedon idea to a grid. We first identify continuous traversable intervals in each row. If intervals in consecutive rows connect one to one, they remain in the same region. When an interval splits into several intervals, or several intervals merge, we start new regions. This is based on graph connectivity rather than room names or arbitrary rectangles. An L-shaped space can therefore remain a single region if its connectivity does not change during scanning. After decomposition, the robot sweeps within a region and separately connects to the next one. Those additional connections are one reason why decomposition is not always beneficial.
+
+08. Turn Costs and Completion Conditions
+5:30–6:15 / 45 seconds
+
+We estimate task time as distance divided by speed, plus the number of ninety-degree turn units multiplied by turn time. Speed is set to zero point two five meters per second, and one quarter-turn takes one second. A U-turn counts as two quarter-turns. The initial heading is free. We also check which samples the main route missed, perform repair cleaning, and return to the starting dock. All of that movement is included. A strategy cannot appear better simply by hiding its repair or return costs. These values are shared experimental assumptions, not measurements from a commercial vacuum.
+
+09. Computational Cost
+6:15–7:00 / 45 seconds
+
+Here, V is the number of traversable center positions and E is the number of movement edges. A single BFS takes time proportional to V plus E. Orientation-aware A-star uses a priority queue, giving the displayed worst-case bound for one connection. Decomposition also includes sorting. Direction choice evaluates eight candidate sweeps for each region, so it requires more computation than the basic decomposed strategy. These bounds describe individual components, not the complete cleaning run. Total planning cost also depends on the number of connector calls, expanded search states, and repair targets. We therefore record measured computation time separately from route quality.
+
+10. Cleaning Experiment Design
+7:00–7:40 / 40 seconds
+
+The four structures are a rectangle, an L-shaped space, a furnished room, and multiple rooms connected by doorways. Each has three size variants, giving twelve maps. We run four strategies three times on every map, producing one hundred forty-four runs. Another twelve runs remove turn cost during planning, giving one hundred fifty-six runs in total. The strategies are deterministic. Repeating them does not estimate a success probability; it provides a median computation time under system variability. Computation includes preprocessing and planning, but excludes plotting and file export. Travel quality and computation time are different measurements.
+
+11. Experiment Video 1: Cleaning Routes
+7:40–8:50 / 70 seconds / video 45 seconds
+
+Now we will watch the saved cleaning routes. [Click the video and narrate during its forty-five-second playback.] All four panels use the same multi-room map and the same estimated task clock. Blue indicates cleaned samples, and orange marks the robot. The whole-map sweep sometimes crosses between rooms to connect lanes at similar heights. Region decomposition groups more of the work within one region. Direction choice additionally changes how individual regions are swept. A strategy that finishes early remains at the dock while the others continue. This is accelerated playback of simulation data, not footage of a physical robot or a measurement of real-time execution. [After playback.] Next, we compare the complete task times, including repair and return.
+
+12. Results Depend on Floor Structure
+8:50–9:45 / 55 seconds
+
+On the multi-room base map, whole-map sweep takes six hundred fifteen point two seconds. Decomposed sweep takes four hundred seventy-nine point two seconds, and direction choice takes four hundred fifty-five point six seconds. Grouping work within regions reduces unnecessary travel between rooms. However, the furnished base map gives a different result. Nearest takes four hundred ninety-nine point eight seconds, while direction choice takes five hundred thirty-four seconds. Entering small regions, connecting their paths, and repairing boundary coverage can outweigh the benefit of structured sweeping. The conclusion is therefore conditional: a more elaborate strategy is not automatically better. Floor structure and connection costs determine which strategy is preferable.
+
+13. Why Distance Alone Is Not Enough
+9:45–10:35 / 50 seconds
+
+We isolate the effect of turn cost using the direction-choice strategy on the furnished base map. When planning ignores turns, the route is one hundred eight meters long and has one hundred seventy-three quarter-turn units. When planning considers turns, distance increases to one hundred eleven meters, but the turn count drops to ninety. Evaluating both routes with the same turn time gives six hundred five seconds versus five hundred thirty-four seconds. Three extra meters cost less than eighty-three avoided turn units. However, the direction decision only optimizes the current region. It does not guarantee the best next-region connection, repair, or final return. We also retain cases where direction choice is slower.
+
+14. Simulated LiDAR-Based Local 2D SLAM
+10:35–11:20 / 45 seconds
+
+The cleaning experiments so far assume a known map. We then add a simplified local two-dimensional SLAM system. The simulated LiDAR measures distances around the robot. No camera images are used. The estimator receives noisy movement information and sensor ranges, then updates both position and map. We provide the initial pose and map-array dimensions to establish a coordinate frame. Later ground-truth positions and wall locations are not supplied to the estimator. We do not implement global loop closure, which would recognize a revisited place and adjust the wider map and past trajectory. This is an educational local SLAM implementation, not a complete commercial navigation system.
+
+15. From Observations to a Map
+11:20–12:15 / 55 seconds
+
+The pipeline has four stages: sensing, prediction, correction, and map integration. The simulated sensor measures one hundred eighty directions with a maximum range of twelve grid cells. We add range noise, movement noise, rotation noise, and a two point five percent forward bias. Odometry alone therefore accumulates error. The correction step aligns the observed surfaces with earlier wall observations. We then update an occupancy grid using log odds. Cells crossed by a ray receive free-space evidence, while a detected wall endpoint receives occupied evidence. A maximum-range reading does not create a wall at its endpoint. Ground truth generates the synthetic measurements and supports evaluation; it is not used as a hidden answer inside the estimator.
+
+16. Improving Position Correction
+12:15–13:10 / 55 seconds
+
+Our first version sometimes made position estimates worse. Cell-based scores could not distinguish small changes in position. Matching individual points also produced sliding along a wall, because successive scans do not necessarily observe the same physical points. We changed to continuous point-to-line ICP. Nearby observations estimate a wall normal, and least squares reduces distance perpendicular to that wall. Another important issue is observability. If only one wall direction is visible, the sensor may not reveal how far the robot moved along the wall. We detect this weak geometry and reject the correction. Too few correspondences or an excessive correction also cause the system to keep its odometry prediction.
+
+17. Experiment Video 2: Mapping and Pose
+13:10–14:15 / 65 seconds / video 40 seconds
+
+The second video shows mapping and position correction. [Click the map area and narrate during the forty-second video.] On the left, white means free-space evidence, black means occupied evidence, and gray indicates uncertain or unobserved cells. The map develops as observations arrive. On the right, black is the ground-truth trajectory, orange is odometry alone, and blue is the SLAM-corrected estimate. The orange trajectory drifts, while the corrected trajectory remains closer to the reference. This replay follows the actual observation and correction sequence and was checked against the saved estimates. It is not an artificially redrawn ideal path. [After playback.] We also test other seeds rather than using this one example as the entire evaluation.
+
+18. SLAM and Estimated-Map Evaluation
+14:15–15:00 / 45 seconds
+
+We use an empty rectangle and a room with a protruding obstacle. Seeds zero, one, and seven produce six fixed runs, each with one hundred seven steps. Both estimators receive the same observations and noisy movement within each run. We then plan cleaning on the ground-truth map and the estimated map, using all four strategies. This produces forty-eight routes. Unknown cells in the estimated map are treated as obstacles. During the cleaning evaluation, we do not add further execution-time pose noise. This isolates map-quality effects. It does not test a complete closed-loop robot that continuously localizes, controls its motors, and avoids new obstacles during cleaning.
+
+19. Lower Position Error in Six Conditions
+15:00–15:55 / 55 seconds
+
+We measure position accuracy using root mean squared error over the recorded steps. The initial coordinate frame stays fixed. We do not rotate or translate the final estimated trajectory afterward to make its error smaller. Every one of the six evaluated runs has lower error after correction. The arithmetic mean of the run-level RMSE values falls from about five point two three centimeters to one point five three centimeters. This average should not be confused with a single RMSE pooled over all position samples. The result supports the correction method under these two environments and noise settings. It is not a guarantee for repeated structures, larger noise, or arbitrary homes.
+
+20. Planned Coverage vs. Real Coverage
+15:55–16:50 / 55 seconds
+
+Completing the estimated map does not mean that the real floor has been fully cleaned. Areas missing from the map never become cleaning targets. When we evaluate against the ground-truth cleanable samples, coverage ranges from about eighty-eight point five to ninety-three point one percent. The reference example achieves about ninety-one point three percent. No collisions occur in the twenty-four estimated-map plans under these conditions. For a given map, all four strategies complete the same planned target, so their real coverage is also the same here. Their differences appear in travel and turn costs. The coverage loss should mainly be interpreted as missing-map information, not evidence that one strategy localizes better.
+
+21. Scope, Validation, and Limitations
+16:50–17:40 / 50 seconds
+
+The implementation includes body collision checking, brush coverage, orientation-aware A-star, region decomposition, and local SLAM. It excludes global loop closure, autonomous exploration, moving obstacles, and physical dock alignment. Thirty-six tests pass, and a separate checker recalculates the saved position errors and forty-eight cleaning routes. Tests support implementation correctness within their scope, but they do not establish commercial reliability. The SLAM environments are limited, and exploration follows fixed commands. Future evaluation should include more structures and noise conditions, explicit map accuracy and observation-rate metrics, and execution-time localization errors. Moving to hardware would also require sensor timing, calibration, and low-level motion control.
+
+22. Conclusions
+17:40–18:30 / 50 seconds
+
+Our main conclusions are these. First, cleaning strategy performance depends on floor structure and the cost of connecting regions. Decomposition helps on the multi-room example, but nearest is faster on the furnished example. Second, distance alone is not enough to explain task time when turning has a cost. Third, better position correction does not automatically produce complete floor coverage. If the map misses an area, the planner can finish successfully while leaving real floor uncleaned. We therefore need to evaluate position, map information, route cost, and real covered area together. The purpose of this project is to make those relationships measurable in a reproducible simulation.
+
+23. References and Experimental Data
+18:30–18:55 / 25 seconds
+
+The academic and product references are listed in the speaker notes. Our project also includes the experimental conditions, CSV results, maps, and saved routes. OpenAI Codex assisted with implementation, documentation, and experimental tools. The reported numbers come from actual program execution. Thank you for listening.
+

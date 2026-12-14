@@ -1,0 +1,9 @@
+﻿map,algorithm,status,planned_coverage,true_coverage,safe_moves,planned_distance_m,planned_seconds,actual_docked
+ground_truth,nearest,complete,1.0,1.0,498,74.7,354.7999999999999,True
+ground_truth,sweep,complete,1.0,1.0,378,56.699999999999996,254.79999999999856,True
+ground_truth,decomposed,complete,1.0,1.0,378,56.699999999999996,254.79999999999856,True
+ground_truth,decomposed_auto,complete,1.0,1.0,378,56.699999999999996,254.79999999999856,True
+estimated,nearest,complete,1.0,0.9264705882352942,420,63.0,332.9999999999983,True
+estimated,sweep,complete,1.0,0.9264705882352942,366,54.9,259.59999999999866,True
+estimated,decomposed,complete,1.0,0.9264705882352942,366,54.9,259.59999999999866,True
+estimated,decomposed_auto,complete,1.0,0.9264705882352942,378,56.699999999999996,266.7999999999986,True

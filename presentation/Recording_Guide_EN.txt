@@ -1,0 +1,27 @@
+English presentation recording guide
+
+Files
+- Robot_Vacuum_SLAM_EN.pptx: 23 slides with two embedded experiment videos.
+- Presentation_Script_EN.txt: complete narration, timing, and playback cues.
+- Coverage_Comparison_EN.mp4: 45-second accelerated cleaning-route comparison.
+- SLAM_Mapping_EN.mp4: 40-second accelerated mapping and position replay.
+
+Recording
+1. Open the English PPTX in desktop PowerPoint.
+2. Start the slide show from the beginning.
+3. Use the script in the separate text file or in the speaker notes.
+4. On slide 11, click the map area to play the cleaning comparison video.
+5. On slide 17, click the map area to play the SLAM video.
+6. Narrate while each video plays; the video durations are included in the timeline.
+7. Target duration: 18 minutes 55 seconds. The narration is about 2,350 words.
+   A pace near 125 words per minute is a useful starting point. Rehearse once.
+8. Use PowerPoint's Record tab to record your narration and export the final video.
+
+Interpretation
+These are simulation replays, not footage of a physical robot or real-time execution.
+The 156 cleaning experiments and six SLAM runs are separate experiments.
+Estimated-map completion and ground-truth floor coverage have different denominators.
+Global loop closure, autonomous exploration, and additional pose noise during cleaning
+execution are outside the implemented scope.
+
+The original Korean presentation and script remain separate.

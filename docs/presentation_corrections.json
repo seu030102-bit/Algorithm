@@ -1,0 +1,171 @@
+{
+  "designId": "ae253cf9-e151-494a-ad62-7b9e48a96314",
+  "templateKey": "31RTFqovbffR1WCaLIlmS",
+  "editUrl": "https://www.miricanvas.com/v2/design2/ae253cf9-e151-494a-ad62-7b9e48a96314?aipEntry=external&aipMcpTemplateKey=31RTFqovbffR1WCaLIlmS&aipMcpChatSessionId=CitmPWUsNk6XreoF-SKslOIM6NGGNn7095KNyepihNg&hostType=gpt&disableWelcomeFlow=dHJ1ZQ%3D%3D",
+  "pageCount": 25,
+  "pageVersions": {
+    "567ee8fe-17b7-4bfe-b0f6-f6b72353aed5": 1
+  },
+  "review": {
+    "previewedPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "freshStructurePages": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15,
+      20,
+      21,
+      22,
+      24,
+      25
+    ],
+    "sameRoleFontSizes": "반복 카드·행·단계·비교 항목의 같은 역할 글자 크기 일치 확인",
+    "correction": "15쪽 차트의 지도·전략 축을 전치해 16개 값 라벨의 겹침 해결. 모든 값과 전략·지도 연결 유지.",
+    "correctedPreviewConfirmed": true
+  },
+  "corrections": [
+    {
+      "pagePosition": 15,
+      "plan": {
+        "replacements": {
+          "0": {
+            "n3": "시간(초)"
+          }
+        },
+        "page_ops": [
+          {
+            "op": "chart_set_series",
+            "page": 0,
+            "chart": "0n6",
+            "categories": [
+              "가까운 위치",
+              "전체 왕복",
+              "구역 왕복",
+              "방향 선택"
+            ],
+            "series": [
+              {
+                "name": "직사각형",
+                "values": [
+                  544.8,
+                  362,
+                  362,
+                  362
+                ]
+              },
+              {
+                "name": "ㄱ자",
+                "values": [
+                  408.4,
+                  301.2,
+                  301.2,
+                  311.4
+                ]
+              },
+              {
+                "name": "가구",
+                "values": [
+                  499.8,
+                  505.2,
+                  539,
+                  534
+                ]
+              },
+              {
+                "name": "여러 방",
+                "values": [
+                  570.8,
+                  615.2,
+                  479.2,
+                  455.6
+                ]
+              }
+            ],
+            "label_position": "TOP"
+          }
+        ]
+      },
+      "result": {
+        "updated": true,
+        "designId": "ae253cf9-e151-494a-ad62-7b9e48a96314",
+        "editUrl": "https://www.miricanvas.com/v2/design2/ae253cf9-e151-494a-ad62-7b9e48a96314",
+        "changed": true,
+        "pageId": "567ee8fe-17b7-4bfe-b0f6-f6b72353aed5",
+        "pageVersions": {
+          "567ee8fe-17b7-4bfe-b0f6-f6b72353aed5": 1
+        },
+        "findings": [
+          {
+            "severity": "info",
+            "code": "plan",
+            "message": "템플릿 1p → 최종 1p (chart_set_series 1) | 최종 순서: 0"
+          },
+          {
+            "severity": "info",
+            "code": "chart_readability",
+            "message": "0n6: 축·범례·계열의 글자색 4건을 검정·흰색 중 배경 대비가 큰 쪽으로 바꿨습니다. 데이터 값은 유지했습니다.",
+            "detail": {
+              "chart": "0n6",
+              "recolored": 4,
+              "targets": [
+                "SERIES:0",
+                "SERIES:0/DATA:0",
+                "SERIES:0/DATA:1",
+                "SERIES:0/DATA:2",
+                "SERIES:0/DATA:3",
+                "SERIES:1",
+                "SERIES:1/DATA:0",
+                "SERIES:1/DATA:1",
+                "SERIES:1/DATA:2",
+                "SERIES:1/DATA:3",
+                "SERIES:2",
+                "SERIES:2/DATA:0",
+                "SERIES:2/DATA:1",
+                "SERIES:2/DATA:2",
+                "SERIES:2/DATA:3",
+                "SERIES:3",
+                "SERIES:3/DATA:0",
+                "SERIES:3/DATA:1",
+                "SERIES:3/DATA:2",
+                "SERIES:3/DATA:3"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-11-09T20:11:26.255313+09:00",
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "robot": {
+    "resolution": 0.15,
+    "radius": 0.18,
+    "brush_radius": 0.18,
+    "speed": 0.25,
+    "turn_seconds": 1
+  },
+  "repeats": 3,
+  "quick": false,
+  "run_count": 156,
+  "summary_count": 52,
+  "map_sha256": {
+    "rectangle_0": "3fb7db9481fdd1f2ec40a18a49a18e69fd78c6025802ff012cf68ee5351afdd8",
+    "rectangle_1": "1800e4aeb70be4b5d4b70433b5062aabf6bd077dae54ad99cc25bffe23f1522f",
+    "rectangle_2": "6d69980eb9b2f57e359c77e435ac694e2b651617a8f8e2958a3f8fd96c54ddd9",
+    "l_shape_0": "8dbb8b9e3e1f039b499d5ad90dc0fb52c7271c7d6d1834d53952bc2a26cf2702",
+    "l_shape_1": "c44407cf6c4ad2e82ff757a9f574a00e8d36605329a47ed281939a09d72abae5",
+    "l_shape_2": "278cea0fd5aacb4d73cf735eaa3a69cee9d1a1fc07a0d8c23b315f8b51acb844",
+    "furnished_0": "e7105165efe8ad3d4a3f6218a6ce94a9e8b270f7094872a62a0f9bfade660fde",
+    "furnished_1": "e1df9eb07f4104f502eb0e6ad3fe2f19fe6047d4cfa18f7e3c1f49613bef2f82",
+    "furnished_2": "b8a02dbf8b9b4d179ba2a8620be276eefd8d632a6fdb08b5c60e1838a80f9955",
+    "multi_room_0": "c0a300391e11d8378cdac00c94c350217a0013662e832f5e007ee34679369a0d",
+    "multi_room_1": "f415b76703be36aa676f9d085f4b3db240b4dc321c474b8396853e4944c85fce",
+    "multi_room_2": "91ccfe1bbf98bf90e258311496b7eec7dba294860a838e497dbeaa6ac9af0d82"
+  },
+  "tie_order": "up,right,down,left",
+  "timing_includes": "World geometry/reachability/footprints + decomposition + all planning candidates + repair + return",
+  "timing_excludes": "path evaluation, exports, plots, viewer generation",
+  "initial_heading": "free; no initial turn charge",
+  "final_condition": "clean all target samples and return to start",
+  "area_model": "free tile centers covered by disks from start-connected collision-free center graph"
+}

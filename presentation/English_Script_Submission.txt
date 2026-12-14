@@ -1,0 +1,95 @@
+﻿Robot Vacuum Coverage Planning
+Presentation Script
+
+Slide 1: Robot Vacuum Coverage Planning
+
+Hello. We are Team B3. Our project compares cleaning routes for a robot vacuum. We study region decomposition, turn time, and estimated maps. We also add simulated LiDAR SLAM. Our goal is to find when each strategy is useful, and understand why a completed route may still leave some real floor uncleaned.
+
+Slide 2: Research Questions
+
+We ask three questions. Does dividing the floor reduce repeated travel? Does turn time change the best route? And can an estimated map support complete cleaning? First, we compare routes on known maps. Then, we study the effect of mapping errors. These are two separate experiments.
+
+Slide 3: Connection to Commercial Products
+
+Commercial robot vacuums provide the motivation. Roborock explains that its S7 uses a laser and SLAM. Some products also use cameras and other sensors. Our project uses a simulated distance sensor. We demonstrate the basic principles, but we do not claim to reproduce a manufacturer's internal code.
+
+Slide 4: Robot Body and Cleaning Footprint
+
+The robot has a circular body and a brush footprint. Its body must not intersect a wall. The brush can clean samples that the center never visits. So, visiting every cell is not necessary. The dimensions are shown here. These are simulation settings, not measurements from a real product.
+
+Slide 5: Four Cleaning Strategies
+
+We compare four strategies. Nearest visits a nearby cleaning position. Whole-map sweep creates lanes across the map. Decomposed sweep cleans one region at a time. Direction choice compares different sweeping directions within each region. All four use the same robot model and cost settings, so we can compare their route organization.
+
+Slide 6: BFS and Orientation-Aware A*
+
+BFS finds nearby goals. A-star connects the robot to a selected goal. We include heading in the A-star state, because arriving from different directions changes the next turn cost. A-star finds an optimal connection, but this does not make the entire cleaning tour optimal. The order of cleaning targets is still heuristic.
+
+Slide 7: Connectivity-Based Decomposition
+
+We divide the map where connectivity changes. When a free interval splits or merges, a new region begins. The robot then sweeps each region and connects to the next one. This can reduce travel between rooms. However, the extra connections also have a cost, so dividing the floor does not always help.
+
+Slide 8: Turn Costs and Completion Conditions
+
+We compare estimated task time, not only distance. The formula is shown here. It includes movement time and turning time. We also include repair cleaning and the return to the dock. This means that a short main route cannot hide a large repair cost. All strategies use the same settings.
+
+Slide 9: Computational Cost
+
+The main computational costs are shown here. Direction choice tests more candidates, so it needs more computation. We compare planning time and route quality.
+
+Slide 10: Cleaning Experiment Design
+
+The experimental settings are shown here. We compare all four strategies under the same conditions, with one hundred fifty-six runs in total.
+
+Slide 11: Experiment Video 1: Cleaning Routes
+
+Now, let us watch the cleaning routes. All four panels use the same map and task clock. Blue shows cleaned samples. Orange shows the robot. Region decomposition reduces repeated travel between rooms in this example. This is accelerated simulation playback, not physical robot footage.
+
+Slide 12: Results Depend on Floor Structure
+
+On the multi-room map, whole-map sweep takes about six hundred fifteen seconds. Direction choice takes about four hundred fifty-six seconds. But on the furnished map, nearest is faster. So, there is no single winner for every floor structure. The connections between regions can be as important as the sweep within each region.
+
+Slide 13: Why Distance Alone Is Not Enough
+
+This table shows why turn time matters. Including turns makes the route three meters longer, but reduces the turn count by eighty-three units. The estimated task time falls by seventy-one seconds. A shorter distance is therefore not always faster. These are results for this map, not a guarantee for every environment.
+
+Slide 14: Simulated LiDAR-Based Local 2D SLAM
+
+Next, we add local two-dimensional SLAM. The robot estimates its position and map using a simulated LiDAR sensor. It does not use a camera. The initial pose and map dimensions are known. Later, the estimator receives only noisy movement and range observations. Global loop closure is outside our scope.
+
+Slide 15: From Observations to a Map
+
+The process is shown here. First, the sensor measures distances. Then, noisy movement predicts the next position. We align wall observations to correct that position, and update the map. Ground truth is used for simulation and evaluation only. It is not supplied as the answer to the estimator.
+
+Slide 16: Improving Position Correction
+
+The first correction method sometimes increased error. We improved it using point-to-line ICP. It reduces distance perpendicular to a wall. But one wall cannot tell us movement along that wall. When observations are weak, we reject the correction and keep the movement prediction. This helps avoid unstable position changes.
+
+Slide 17: Experiment Video 2: Mapping and Pose
+
+Now, let us watch the SLAM experiment. The left panel shows the estimated map. The right panel compares positions. Orange is odometry alone. Blue is the corrected estimate. Notice how the blue path stays closer to ground truth. We also test other seeds, not only this example.
+
+Slide 18: SLAM and Estimated-Map Evaluation
+
+The SLAM settings are shown here. We compare ground-truth and estimated maps. Position noise during cleaning is not included.
+
+Slide 19: Lower Position Error in Six Conditions
+
+Position error decreases in all six tested runs. The mean of the run-level RMSE values falls from five point two three centimeters to one point five three centimeters. The table shows each result. This supports the correction method under our tested conditions, but it does not guarantee the same improvement in every home.
+
+Slide 20: Planned Coverage vs. Real Coverage
+
+Completing the estimated map does not mean cleaning the entire real floor. Real coverage is about eighty-eight point five to ninety-three point one percent. Unknown areas are blocked, so some floor is never planned for cleaning. There are no collisions in the twenty-four estimated-map plans, under these fixed conditions.
+
+Slide 21: Scope, Validation, and Limitations
+
+The implemented features and limitations are shown here. Thirty-six tests pass, and we independently check the saved errors and routes. However, this is a simulation. We do not implement autonomous exploration, moving obstacles, or physical docking. More environments and hardware tests are needed before making claims about real robot performance.
+
+Slide 22: Conclusions
+
+Our conclusions are simple. First, the best cleaning strategy depends on the floor structure. Second, turn time matters as well as distance. Third, better position correction does not recover areas missing from the map. We need to evaluate the map, position, route cost, and real cleaned area together, rather than rely on one score.
+
+Slide 23: References and Experimental Data
+
+The references and experimental data are listed here. OpenAI Codex assisted with implementation and documentation. All reported results come from actual program execution. Thank you for listening.
+

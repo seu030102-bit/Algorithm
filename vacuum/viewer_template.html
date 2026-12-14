@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>로봇청소기 경로 비교</title>
+<style>
+:root{--bg:#f5f6f8;--paper:#fff;--ink:#1c2c3c;--muted:#596c7b;--line:#d9e0e6;--accent:#21645b;--focus:#2168bd;--radius:14px;--space:24px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Malgun Gothic",system-ui,sans-serif}main{max-width:1300px;margin:auto;padding:40px 28px 56px}
+h1{font-size:30px;line-height:1.35;margin:5px 0 12px;letter-spacing:-.7px}h2{font-size:19px;margin:0 0 12px}.eyebrow{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1.2px}.intro{max-width:850px;color:var(--muted);margin:0 0 28px}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin-bottom:24px}label{display:block;font-weight:600;font-size:13px}select,button{font:inherit;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:9px 12px;min-height:44px}select{min-width:170px;max-width:100%}label select{display:block;margin-top:5px}button{cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled){filter:brightness(.95)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:var(--space);align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.canvas-wrap{aspect-ratio:1.35;background:#fbfcfd;border-radius:8px;overflow:hidden}canvas{display:block;width:100%;height:100%}.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);margin-top:14px}.key{display:inline-block;width:15px;height:4px;vertical-align:middle;margin-right:5px}.primary-line{background:#306fc4}.repair-line{background:#bc6c23}.return-line{background:#6b7280}.target-key{height:12px;background:#daeee6}.blocked-key{height:12px;background:#273545}.note{font-size:13px;color:var(--muted);margin:14px 0 0}.transport{display:flex;align-items:center;gap:12px;margin-top:20px}.transport label{flex:1}.transport input{width:100%;accent-color:var(--accent);min-height:30px}.transport select{min-width:82px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin:0}.stats div{border-bottom:1px solid var(--line);padding:8px 0 14px}.stats dt{font-size:12px;color:var(--muted)}.stats dd{font-size:23px;font-weight:700;margin:3px 0 0;font-variant-numeric:tabular-nums}.stats dd small{font-size:13px;font-weight:400}.phase{display:inline-block;background:#e4f0eb;color:#245f53;border-radius:6px;padding:3px 9px;font-size:12px;margin-bottom:12px}.check{display:flex;align-items:center;gap:8px;font-weight:400;margin-top:18px}.check input{width:18px;height:18px;accent-color:var(--accent)}
+.table-panel{margin-top:24px}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}tr.selected{background:#edf5f1}td button{padding:4px 8px;min-height:36px;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:13px}.definitions{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px}.definitions p{font-size:13px;margin:5px 0;color:var(--muted)}.definitions h2{font-size:16px}.counter{font-size:13px;color:var(--muted);min-width:70px;text-align:right}.error{color:#a33125;background:#fff3ed;padding:16px;border-radius:8px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.definitions{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}main{padding:24px 16px}.panel{padding:17px}h1{font-size:25px}}@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.controls>label{width:100%}.controls select{width:100%}.transport{flex-wrap:wrap}.transport label{min-width:55%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+select,select option{color-scheme:light;color:var(--ink);background-color:var(--paper)}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">ROBOT VACUUM COVERAGE</span><h1>같은 방, 다른 청소 경로</h1><p class="intro">로봇의 몸체 크기와 청소 폭을 반영한 실험입니다. 지도를 고르고 경로를 재생하며 이동 거리, 회전, 중복 청소를 비교하세요. 모든 경로는 보충 청소를 마친 뒤 시작 도크로 돌아옵니다.</p></header>
+<noscript><p class="error">경로 재생에는 JavaScript가 필요합니다. 이 파일을 Chrome 또는 Edge에서 열어 주세요.</p></noscript>
+<div id="error" role="alert" hidden></div>
+<section class="controls" aria-label="비교 조건">
+<label>방 구조<select id="map" disabled><option value="">목록을 불러오는 중…</option></select></label><label>청소 전략<select id="strategy" disabled><option value="">목록을 불러오는 중…</option></select></label><button id="reset" type="button" disabled>처음으로</button>
+</section>
+<div class="layout">
+<section class="panel" aria-labelledby="route-title"><h2 id="route-title">청소 경로</h2>
+<div class="canvas-wrap"><canvas id="map-canvas" role="img" aria-label="방의 장애물, 청소 면적과 현재 로봇 위치. 수치 결과는 아래 비교 표에서 확인할 수 있습니다."></canvas></div>
+<div class="legend"><span><i class="key primary-line"></i>주 청소</span><span><i class="key repair-line"></i>보충 청소</span><span><i class="key return-line"></i>도크 복귀</span><span><i class="key target-key"></i>청소한 면적</span><span><i class="key blocked-key"></i>장애물</span></div>
+<div class="transport"><button id="play" type="button" class="primary">재생</button><label>진행 위치<input id="position" type="range" min="0" max="1000" step="1" value="0"></label><label>재생 속도<select id="speed"><option value="5">5배</option><option value="20" selected>20배</option><option value="60">60배</option></select></label><span class="counter" id="clock">0.0초</span></div>
+<label class="check"><input id="cells" type="checkbox" checked>구역 분할 색상 표시</label>
+</section>
+<aside class="panel" aria-labelledby="status-title"><h2 id="status-title">현재 청소 상태</h2><span id="phase" class="phase">시작 도크</span>
+<dl class="stats"><div><dt>청소율</dt><dd id="coverage">0<small>%</small></dd></div><div><dt>이동 거리</dt><dd id="distance">0<small> m</small></dd></div><div><dt>90도 회전 단위</dt><dd id="turns">0</dd></div><div><dt>예상 작업 시간</dt><dd id="elapsed">0<small>초</small></dd></div><div><dt>청소 가능 면적</dt><dd id="area">0<small> m²</small></dd></div><div><dt>청소 불가 면적</dt><dd id="unserviceable">0<small> m²</small></dd></div></dl>
+<p class="note" id="physical"></p><p class="note">원은 몸체, 내부 점은 중심입니다. 청소 불가 면적은 몸체가 진입하지 못하는 공간과 브러시가 닿지 않는 바닥 표본을 포함합니다.</p><p class="note">브라우저 재생은 저장된 실험 경로를 보여 줍니다. 재생 속도를 바꿔도 실험 결과는 바뀌지 않습니다.</p>
+</aside></div>
+<section class="panel table-panel" aria-labelledby="comparison-title"><h2 id="comparison-title">완료한 경로의 비교</h2><div class="table-scroll"><table><thead><tr><th scope="col">전략</th><th scope="col">청소율</th><th scope="col">거리 m</th><th scope="col">90도 회전</th><th scope="col">예상 시간 s</th><th scope="col">재청소 면적</th><th scope="col">보충 이동</th><th scope="col">계산 ms</th></tr></thead><tbody id="comparison"></tbody></table></div><p class="note">계산 시간은 표시한 1회 실행 값입니다. 반복 실험의 중앙값은 summary.csv에 있습니다. 모든 거리와 예상 시간에 최종 도크 복귀를 포함합니다.</p></section>
+<div class="definitions"><section><h2>무엇을 비교하나요?</h2><p><strong>가까운 미청소 위치:</strong> 가까운 곳부터 새 면적을 청소합니다.</p><p><strong>전체 왕복:</strong> 방 전체에 가로 주행 띠를 만들고 차례로 연결합니다.</p><p><strong>구역 분할 왕복:</strong> 장애물로 통로가 갈라지거나 합쳐지는 곳에서 구역을 나눈 뒤 가로로 왕복합니다.</p><p><strong>구역 분할 + 방향 선택:</strong> 각 구역에서 8개 방향·시작 순서 후보의 비용을 비교합니다.</p></section><section><h2>수치를 읽는 방법</h2><p>예상 시간은 거리÷속도와 회전 시간의 합입니다. 실제 제품의 배터리나 청소 성능을 측정한 값은 아닙니다.</p><p>재청소 면적은 브러시를 벗어났다가 다시 덮인 바닥 표본의 비율입니다. 몸체가 지나지 않아도 브러시가 덮으면 청소한 것으로 봅니다.</p><p>정적 지도와 정확한 위치를 가정합니다. SLAM, 움직이는 장애물, 충전 중단·재개는 포함하지 않습니다.</p></section></div>
+</main>
+<script id="experiment-data" type="application/json">[]</script>
+<script>
+"use strict";
+// 서버나 외부 라이브러리 없이 로컬 파일로 열 수 있도록 실험 자료를 포함한다.
+// 템플릿도 유효한 JSON을 갖게 하고, 자료 오류를 빈 드롭다운으로 숨기지 않는다.
+let MAPS = [], dataError = null;
+try {
+ const parsed = JSON.parse(document.getElementById('experiment-data').textContent);
+ if(!Array.isArray(parsed))throw new Error('실험 데이터는 지도 배열이어야 합니다.');
+ MAPS = parsed;
+} catch(error) { dataError = error; }
+const el = id => document.getElementById(id);
+const phaseNames = {start:'시작 도크',primary:'주 청소',repair:'놓친 면적 보충',return:'도크 복귀'};
+const palette = ['#dbe8ef','#e5e1f1','#efe4d9','#deebe2','#ece5cd','#eadde4','#dce5f0','#daeae9'];
+let mapIndex=0, runIndex=0, index=0, simulated=0, playing=false, lastFrame=0;
+const canvas=el('map-canvas'), ctx=canvas.getContext('2d');
+const key=(r,c)=>r+','+c;
+const number=(v,d=1)=>Number(v).toFixed(d);
+function current(){return {map:MAPS[mapIndex],run:MAPS[mapIndex].runs[runIndex]};}
+function stop(){playing=false;el('play').textContent='재생';}
+function makeOptions(select,items){select.replaceChildren();items.forEach((text,i)=>{const o=document.createElement('option');o.value=i;o.textContent=text;select.appendChild(o);});}
+function loadMap(){stop();const {map}=current();makeOptions(el('strategy'),map.runs.map(r=>r.label));runIndex=0;loadRun();}
+function loadRun(){stop();index=0;simulated=0;el('position').value=0;const {map,run}=current();el('strategy').value=runIndex;
+ el('physical').textContent=`몸체 지름 ${number(map.robot.radius*100*2,0)}cm · 청소 폭 ${number(map.robot.brush_radius*100*2,0)}cm · 격자 간격 ${number(map.robot.resolution*100,0)}cm · 속도 ${number(map.robot.speed,2)}m/s · 90도 회전 ${number(map.robot.turn_seconds)}초`;
+ const body=el('comparison');body.replaceChildren();map.runs.forEach((r,i)=>{const row=document.createElement('tr');if(i===runIndex)row.className='selected';const first=document.createElement('td');const button=document.createElement('button');button.type='button';button.textContent=r.label;button.addEventListener('click',()=>{runIndex=i;loadRun();});first.appendChild(button);row.appendChild(first);
+ const m=r.metrics;[number(m.coverage*100,0)+'%',number(m.distance_m),m.quarter_turns,number(m.estimated_seconds),number(m.overlap_ratio*100)+'%',m.repair_moves,number(m.computation_ms)].forEach(v=>{const td=document.createElement('td');td.textContent=v;row.appendChild(td);});body.appendChild(row);});draw();}
+function draw(){if(!MAPS.length)return;const {map,run}=current();const box=canvas.parentElement.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.round(box.width*dpr);canvas.height=Math.round(box.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,box.width,box.height);
+ const h=map.rows.length,w=map.rows[0].length,scale=Math.min((box.width-24)/w,(box.height-24)/h),ox=(box.width-w*scale)/2,oy=(box.height-h*scale)/2;
+ const tile=(r,c,color)=>{ctx.fillStyle=color;ctx.fillRect(ox+c*scale,oy+r*scale,scale+.2,scale+.2);};
+ const reachable=new Set(map.target.map(p=>key(...p)));map.rows.forEach((row,r)=>[...row].forEach((ch,c)=>tile(r,c,ch==='#'?'#273545':reachable.has(key(r,c))?'#f5f8fa':'#efe4d9')));
+ if(el('cells').checked)run.cells.forEach((cell,i)=>cell.forEach(([r,c])=>tile(r,c,palette[i%palette.length])));
+ const ratio=map.robot.brush_radius/map.robot.resolution,span=Math.ceil(ratio),offsets=[];for(let dr=-span;dr<=span;dr++)for(let dc=-span;dc<=span;dc++)if(Math.hypot(dr,dc)<=ratio+1e-9)offsets.push([dr,dc]);
+ const cleaned=new Set();for(let i=0;i<=index;i++){const [r,c]=run.path[i];offsets.forEach(([dr,dc])=>{const rr=r+dr,cc=c+dc;if(map.rows[rr]&&map.rows[rr][cc]&&map.rows[rr][cc]!=='#')cleaned.add(key(rr,cc));});}cleaned.forEach(k=>{const [r,c]=k.split(',').map(Number);tile(r,c,'#daeee6');});
+ const xy=p=>[ox+(p[1]+.5)*scale,oy+(p[0]+.5)*scale];ctx.lineWidth=Math.max(1.1,scale*.12);ctx.lineJoin='round';ctx.lineCap='round';for(let i=1;i<=index;i++){ctx.strokeStyle={primary:'#306fc4',repair:'#bc6c23',return:'#6b7280'}[run.phases[i]]||'#306fc4';ctx.beginPath();ctx.moveTo(...xy(run.path[i-1]));ctx.lineTo(...xy(run.path[i]));ctx.stroke();}
+ const dock=xy(map.start);ctx.fillStyle='#162c3f';ctx.fillRect(dock[0]-scale*.35,dock[1]-scale*.35,scale*.7,scale*.7);ctx.fillStyle='white';ctx.font=`bold ${Math.max(8,scale*.6)}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('D',dock[0],dock[1]);
+ const position=xy(run.path[index]),radius=map.robot.radius/map.robot.resolution*scale;ctx.fillStyle='rgba(255,255,255,.92)';ctx.strokeStyle='#162c3f';ctx.lineWidth=2;ctx.beginPath();ctx.arc(...position,radius,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#21645b';ctx.beginPath();ctx.arc(...position,2.5,0,Math.PI*2);ctx.fill();
+ let quarters=0,previous=-1;for(let i=1;i<=index;i++){const a=run.path[i-1],b=run.path[i],dr=b[0]-a[0],dc=b[1]-a[1],dir=dr===-1?0:dc===1?1:dr===1?2:3;if(previous!==-1){const diff=Math.abs(previous-dir);quarters+=Math.min(diff,4-diff);}previous=dir;}
+ el('coverage').innerHTML=number(run.trace[index][1]*100)+'<small>%</small>';el('distance').innerHTML=number(index*map.robot.resolution)+'<small> m</small>';el('turns').textContent=quarters;el('elapsed').innerHTML=number(run.trace[index][0])+'<small>초</small>';el('area').innerHTML=number(run.metrics.cleanable_area_m2)+'<small> m²</small>';el('unserviceable').innerHTML=number(run.metrics.unserviceable_area_m2)+'<small> m²</small>';el('phase').textContent=index===run.path.length-1?'청소 완료 · 도크 도착':phaseNames[run.phases[index]];el('clock').textContent=number(run.trace[index][0])+'초';}
+function seek(time){const {run}=current();let lo=0,hi=run.path.length-1;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(run.trace[mid][0]<=time)lo=mid;else hi=mid-1;}index=lo;el('position').value=run.metrics.estimated_seconds?Math.round(time/run.metrics.estimated_seconds*1000):1000;draw();}
+function frame(timestamp){if(playing){const {run}=current();const dt=Math.min((timestamp-lastFrame)/1000,.1);simulated=Math.min(run.metrics.estimated_seconds,simulated+dt*Number(el('speed').value));seek(simulated);if(simulated>=run.metrics.estimated_seconds)stop();}lastFrame=timestamp;requestAnimationFrame(frame);}
+el('map').addEventListener('change',()=>{mapIndex=Number(el('map').value);runIndex=0;loadMap();});el('strategy').addEventListener('change',()=>{runIndex=Number(el('strategy').value);loadRun();});el('reset').addEventListener('click',loadRun);el('cells').addEventListener('change',draw);el('position').addEventListener('input',()=>{stop();simulated=Number(el('position').value)/1000*current().run.metrics.estimated_seconds;seek(simulated);});el('play').addEventListener('click',()=>{if(playing){stop();return;}if(index>=current().run.path.length-1){index=0;simulated=0;}playing=true;lastFrame=performance.now();el('play').textContent='일시 정지';});window.addEventListener('resize',draw);
+function showFailure(message){
+ stop();
+ const errorBox=el('error');errorBox.hidden=false;errorBox.className='error';errorBox.textContent=message;
+ // 실패한 상태에서 선택·재생을 눌러 추가 오류가 생기지 않도록 막는다.
+ for(const id of ['map','strategy']){el(id).replaceChildren();const option=document.createElement('option');option.textContent='데이터를 불러오지 못했습니다';option.value='';el(id).appendChild(option);}
+ for(const id of ['map','strategy','reset','play','position','speed','cells'])el(id).disabled=true;
+}
+window.addEventListener('error',()=>showFailure('화면을 표시하는 중 오류가 발생했습니다. run.bat의 1번 메뉴로 다시 열어 주세요.'));
+try {
+ if(dataError)throw dataError;
+ if(!MAPS.length){showFailure('실험 데이터가 없습니다. run.bat의 1번 메뉴로 저장된 결과 화면을 열어 주세요.');}
+ else {
+  // 초기화가 끝난 뒤에만 사용자가 지도와 전략을 바꿀 수 있게 한다.
+  makeOptions(el('map'),MAPS.map(m=>m.title||m.name));loadMap();
+  for(const id of ['map','strategy','reset'])el(id).disabled=false;
+  requestAnimationFrame(frame);
+ }
+} catch(error) {showFailure('실험 데이터를 읽지 못했습니다. run.bat의 1번 메뉴로 저장된 결과 화면을 열어 주세요.');}
+</script></body></html>

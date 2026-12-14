@@ -1,0 +1,373 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>영어 발표 대본 · 발음과 행동 지시</title><style>body{max-width:1000px;margin:40px auto;padding:0 24px;font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.65;color:#202020}h1{font-size:30px}h2{font-size:25px;border-top:2px solid #333;padding-top:24px}.intro{white-space:pre-wrap;font-size:17px}.action{background:#eee;border-left:4px solid #555;padding:12px 18px;margin-top:24px}.en{font-size:23px;margin:24px 0 4px;color:#102c49}.pron{font-size:19px;margin:0 0 18px;color:#555}.time{font-size:16px;color:#555}nav a{display:inline-block;margin:5px 12px 5px 0}section{margin:50px 0}@media print{nav{display:none}section{break-before:page}.pair{break-inside:avoid}body{margin:0;max-width:none}.en{font-size:15pt}.pron{font-size:12pt}.action{font-size:11pt}}</style><h1>영어 발표 대본 · 발음과 행동 지시</h1><div class="intro">영어 발표 대본 — 슬라이드별 행동 지시 + 한글 발음
+
+23장 / 목표 18분 55초 / 영어 본문 약 2,350단어
+기준 파일: Robot_Vacuum_SLAM_EN.pptx
+
+읽는 방법
+• [행동]과 시간 표시는 읽지 않고 실행합니다. 영어 줄만 말합니다.
+• 각 영어 줄 바로 아래의 [발음]은 한글 근사 표기입니다. 영어의 강세·연음·혀 위치를 완전히 나타내지는 못합니다.
+• 줄바꿈은 호흡 단위이며 문장이 끝나지 않으면 바로 이어 말합니다.
+• 한글 발음 줄을 추가로 읽는 것이 아닙니다. 발음을 보며 위 영어 문장을 한 번만 말합니다.
+• 괄호 속 숫자나 영문 약어는 본문에 적힌 읽는 순서를 따릅니다.
+• 125단어/분 안팎을 출발점으로 연습합니다. 시간은 목표이며 실제 말하기 속도에 맞춰 조절합니다.
+• 영상 재생 중에도 대본을 설명합니다. 영상 45초·40초는 전체 시간에 포함되어 있습니다.
+• 방향 안내는 청중이 보는 슬라이드 기준입니다. 레이저 포인터는 내용을 가리지 않게 사용합니다.
+
+주요 용어
+LiDAR: 라이다 / SLAM: 슬램 / BFS: 비 에프 에스 / A*: 에이 스타
+ICP: 아이 씨 피 / RMSE: 알 엠 에스 이 / odometry: 오다머트리
+pose: 포우즈 / decomposition: 디컴퍼지션 / boustrophedon: 부스트러피던
+
+</div><nav>
+<a href="#s1">01쪽</a>
+<a href="#s2">02쪽</a>
+<a href="#s3">03쪽</a>
+<a href="#s4">04쪽</a>
+<a href="#s5">05쪽</a>
+<a href="#s6">06쪽</a>
+<a href="#s7">07쪽</a>
+<a href="#s8">08쪽</a>
+<a href="#s9">09쪽</a>
+<a href="#s10">10쪽</a>
+<a href="#s11">11쪽</a>
+<a href="#s12">12쪽</a>
+<a href="#s13">13쪽</a>
+<a href="#s14">14쪽</a>
+<a href="#s15">15쪽</a>
+<a href="#s16">16쪽</a>
+<a href="#s17">17쪽</a>
+<a href="#s18">18쪽</a>
+<a href="#s19">19쪽</a>
+<a href="#s20">20쪽</a>
+<a href="#s21">21쪽</a>
+<a href="#s22">22쪽</a>
+<a href="#s23">23쪽</a>
+</nav>
+<section id="s1"><h2>슬라이드 01 | Robot Vacuum Coverage Planning</h2><div class="time">제목 발음: 로우밧 배큐엄 커버리지 플래닝<br>전체 영상 00:00–00:35 / 이 장 35초</div>
+<div class="action"><b>구간: 장 안 00:00–00:11 | 전체 00:00–00:11</b><br>행동: 첫 화면을 띄우고 청중을 보며 인사한다.</div>
+<div class="pair"><p class="en">Hello.</p><p class="pron">발음: 헬로우.</p></div>
+<div class="pair"><p class="en">We are Team B3, and our project is about robot vacuum coverage planning.</p><p class="pron">발음: 위 아 팀 비 쓰리, 앤드 아워 프라젝트 이즈 어바웃 로우밧 배큐엄 커버리지 플래닝.</p></div>
+<div class="pair"><p class="en">A vacuum must cover a floor, rather than simply reach one destination.</p><p class="pron">발음: 어 배큐엄 머스트 커버 어 플로어, 래더 댄 심플리 리치 원 데스터네이션.</p></div>
+<div class="action"><b>구간: 장 안 00:11–00:20 | 전체 00:11–00:20</b><br>행동: 제목을 짧게 가리킨 뒤 연구 범위를 소개한다.</div>
+<div class="pair"><p class="en">We compare several ways to organize that movement, including region decomposition and direction selection.</p><p class="pron">발음: 위 컴페어 세버럴 웨이즈 투 오거나이즈 댓 무브먼트, 인클루딩 리전 디컴퍼지션 앤드 디렉션 설렉션.</p></div>
+<div class="pair"><p class="en">We also consider the time required to turn.</p><p class="pron">발음: 위 올소우 컨시더 더 타임 리콰이어드 투 턴.</p></div>
+<div class="action"><b>구간: 장 안 00:20–00:35 | 전체 00:20–00:35</b><br>행동: 시뮬레이션임을 분명히 말하고 다음 장으로 넘긴다.</div>
+<div class="pair"><p class="en">Finally, we extend the simulation with a distance sensor and local SLAM,</p><p class="pron">발음: 파이널리, 위 익스텐드 더 시뮬레이션 위드 어 디스턴스 센서 앤드 로우컬 슬램,</p></div>
+<div class="pair"><p class="en">so that we can examine what happens when the robot uses an estimated map instead</p><p class="pron">발음: 소우 댓 위 캔 이그재민 왓 해픈즈 웬 더 로우밧 유지즈 언 에스터메이티드 맵 인스테드</p></div>
+<div class="pair"><p class="en">of a perfect one.</p><p class="pron">발음: 어브 어 퍼펙트 원.</p></div>
+<div class="pair"><p class="en">All results come from our Python simulation.</p><p class="pron">발음: 올 리절츠 컴 프럼 아워 파이썬 시뮬레이션.</p></div>
+</section>
+<section id="s2"><h2>슬라이드 02 | Research Questions</h2><div class="time">제목 발음: 리서치 퀘스천즈<br>전체 영상 00:35–01:20 / 이 장 45초</div>
+<div class="action"><b>구간: 장 안 00:00–00:19 | 전체 00:35–00:54</b><br>행동: 질문 1을 가리키며 시작한다.</div>
+<div class="pair"><p class="en">We ask three questions.</p><p class="pron">발음: 위 애스크 쓰리 퀘스천즈.</p></div>
+<div class="pair"><p class="en">First, when is it useful to divide a floor into regions before cleaning?</p><p class="pron">발음: 퍼스트, 웬 이즈 잇 유스펄 투 디바이드 어 플로어 인투 리전즈 비포어 클리닝?</p></div>
+<div class="pair"><p class="en">Second, is a shorter route necessarily faster?</p><p class="pron">발음: 세컨드, 이즈 어 쇼터 루트 네서세럴리 패스터?</p></div>
+<div class="pair"><p class="en">A route with many changes of direction may take longer even if its distance is smaller.</p><p class="pron">발음: 어 루트 위드 메니 체인지즈 어브 디렉션 메이 테이크 롱거 이븐 이프 이츠 디스턴스 이즈 스몰러.</p></div>
+<div class="action"><b>구간: 장 안 00:19–00:29 | 전체 00:54–01:04</b><br>행동: 거리와 시간의 차이를 설명하며 질문 2·3으로 시선을 옮긴다.</div>
+<div class="pair"><p class="en">Third, if the robot constructs its own imperfect map,</p><p class="pron">발음: 써드, 이프 더 로우밧 컨스트럭츠 이츠 오운 임퍼펙트 맵,</p></div>
+<div class="pair"><p class="en">does completing the planned route mean that the real floor has been fully cleaned?</p><p class="pron">발음: 더즈 컴플리팅 더 플랜드 루트 민 댓 더 리얼 플로어 해즈 빈 풀리 클린드?</p></div>
+<div class="action"><b>구간: 장 안 00:29–00:45 | 전체 01:04–01:20</b><br>행동: 정확한 지도 실험 → 추정 지도 실험 순서를 예고한다.</div>
+<div class="pair"><p class="en">The first part of this presentation compares cleaning strategies on known maps.</p><p class="pron">발음: 더 퍼스트 파트 어브 디스 프레전테이션 컴페어즈 클리닝 스트래터지즈 온 노운 맵스.</p></div>
+<div class="pair"><p class="en">The second part introduces position and mapping errors.</p><p class="pron">발음: 더 세컨드 파트 인트러듀시즈 퍼지션 앤드 매핑 에러즈.</p></div>
+<div class="pair"><p class="en">We changed the original proposal to focus more directly on these robot vacuum behaviors.</p><p class="pron">발음: 위 체인지드 디 어리저널 프러포우절 투 포우커스 모어 디렉틀리 온 디즈 로우밧 배큐엄 비헤이비어즈.</p></div>
+</section>
+<section id="s3"><h2>슬라이드 03 | Connection to Commercial Products</h2><div class="time">제목 발음: 커넥션 투 커머셜 프라덕츠<br>전체 영상 01:20–02:05 / 이 장 45초</div>
+<div class="action"><b>구간: 장 안 00:00–00:16 | 전체 01:20–01:36</b><br>행동: 로보락 S7 문장을 가리킨다.</div>
+<div class="pair"><p class="en">Commercial robot vacuums provide the motivation.</p><p class="pron">발음: 커머셜 로우밧 배큐엄즈 프러바이드 더 모우터베이션.</p></div>
+<div class="pair"><p class="en">Roborock explains that its S7 uses a laser together with SLAM for navigation.</p><p class="pron">발음: 로보락 익스플레인즈 댓 이츠 에스 세븐 유지즈 어 레이저 터게더 위드 슬램 포어 내비게이션.</p></div>
+<div class="pair"><p class="en">Other models, such as the Saros 10, combine laser distance sensing with cameras and additional sensors.</p><p class="pron">발음: 어더 마들즈, 서치 애즈 더 사로스 텐, 컴바인 레이저 디스턴스 센싱 위드 캐머러즈 앤드 어디셔널 센서즈.</p></div>
+<div class="action"><b>구간: 장 안 00:16–00:31 | 전체 01:36–01:51</b><br>행동: LiDAR는 센서, SLAM은 추정 문제라는 구분을 강조한다.</div>
+<div class="pair"><p class="en">LiDAR and SLAM are different concepts: LiDAR measures distance,</p><p class="pron">발음: 라이다 앤드 슬램 아 디퍼런트 칸셉츠: 라이다 메저즈 디스턴스,</p></div>
+<div class="pair"><p class="en">while SLAM estimates the robot&#x27;s position and the map using observations.</p><p class="pron">발음: 와일 슬램 에스터메이츠 더 로우바츠 퍼지션 앤드 더 맵 유징 압저베이션즈.</p></div>
+<div class="pair"><p class="en">Our project uses a simulated distance sensor, rather than a camera.</p><p class="pron">발음: 아워 프라젝트 유지즈 어 시뮬레이티드 디스턴스 센서, 래더 댄 어 캐머러.</p></div>
+<div class="action"><b>구간: 장 안 00:31–00:45 | 전체 01:51–02:05</b><br>행동: 제조사 내부 코드와 동일하다고 주장하지 않는다는 문장을 또렷하게 읽는다.</div>
+<div class="pair"><p class="en">We refer to publicly described product behavior and published ideas.</p><p class="pron">발음: 위 리퍼 투 퍼블리클리 디스크라이브드 프라덕트 비헤이비어 앤드 퍼블리시트 아이디어즈.</p></div>
+<div class="pair"><p class="en">We do not claim that our ICP implementation, path planner,</p><p class="pron">발음: 위 두 낫 클레임 댓 아워 아이 씨 피 임플러멘테이션, 패쓰 플래너,</p></div>
+<div class="pair"><p class="en">or decomposition algorithm is the same code used by any manufacturer.</p><p class="pron">발음: 오어 디컴퍼지션 앨거리듬 이즈 더 세임 코우드 유즈드 바이 에니 매뉴팩처러.</p></div>
+</section>
+<section id="s4"><h2>슬라이드 04 | Robot Body and Cleaning Footprint</h2><div class="time">제목 발음: 로우밧 바디 앤드 클리닝 풋프린트<br>전체 영상 02:05–02:55 / 이 장 50초</div>
+<div class="action"><b>구간: 장 안 00:00–00:15 | 전체 02:05–02:20</b><br>행동: 첫 줄의 15cm·18cm·36cm를 차례로 가리킨다.</div>
+<div class="pair"><p class="en">The floor is represented by a grid with fifteen centimeters between cell centers.</p><p class="pron">발음: 더 플로어 이즈 레프리젠티드 바이 어 그리드 위드 피프틴 센티미터즈 비트윈 셀 센터즈.</p></div>
+<div class="pair"><p class="en">The robot has a circular body with an eighteen-centimeter radius and a thirty-six-centimeter cleaning width.</p><p class="pron">발음: 더 로우밧 해즈 어 서큘러 바디 위드 언 에이틴 센티미터 레이디어스 앤드 어 써티 식스 센티미터 클리닝 위드쓰.</p></div>
+<div class="pair"><p class="en">These are experimental settings.</p><p class="pron">발음: 디즈 아 익스페리멘털 세팅즈.</p></div>
+<div class="action"><b>구간: 장 안 00:15–00:35 | 전체 02:20–02:40</b><br>행동: 로봇 중심과 브러시가 덮는 면적의 차이를 손짓으로 설명한다.</div>
+<div class="pair"><p class="en">A center position is not valid just because its cell is empty:</p><p class="pron">발음: 어 센터 퍼지션 이즈 낫 밸리드 저스트 비커즈 이츠 셀 이즈 엠프티:</p></div>
+<div class="pair"><p class="en">the whole body must fit without intersecting a wall.</p><p class="pron">발음: 더 호울 바디 머스트 핏 위다웃 인터섹팅 어 월.</p></div>
+<div class="pair"><p class="en">The brush can also clean samples that the robot center never visits.</p><p class="pron">발음: 더 브러시 캔 올소우 클린 샘플즈 댓 더 로우밧 센터 네버 비지츠.</p></div>
+<div class="pair"><p class="en">We therefore do not require a visit to every floor cell.</p><p class="pron">발음: 위 데어포어 두 낫 리콰이어 어 비짓 투 에브리 플로어 셀.</p></div>
+<div class="action"><b>구간: 장 안 00:35–00:50 | 전체 02:40–02:55</b><br>행동: 실제 먼지 흡입량이 아닌 면적 표본임을 강조한다.</div>
+<div class="pair"><p class="en">The coverage denominator contains the floor samples that the brush can cover from safe positions</p><p class="pron">발음: 더 커버리지 디나머네이터 컨테인즈 더 플로어 샘플즈 댓 더 브러시 캔 커버 프럼 세이프 퍼지션즈</p></div>
+<div class="pair"><p class="en">connected to the starting dock.</p><p class="pron">발음: 커넥티드 투 더 스타팅 닥.</p></div>
+<div class="pair"><p class="en">This is a sampled area model, not a measurement of actual dust removal.</p><p class="pron">발음: 디스 이즈 어 샘플드 에어리어 마들, 낫 어 메저먼트 어브 액추얼 더스트 리무벌.</p></div>
+</section>
+<section id="s5"><h2>슬라이드 05 | Four Cleaning Strategies</h2><div class="time">제목 발음: 포어 클리닝 스트래터지즈<br>전체 영상 02:55–03:50 / 이 장 55초</div>
+<div class="action"><b>구간: 장 안 00:00–00:16 | 전체 02:55–03:11</b><br>행동: 네 전략 이름을 위에서 아래로 가리킨다.</div>
+<div class="pair"><p class="en">We compare four strategies.</p><p class="pron">발음: 위 컴페어 포어 스트래터지즈.</p></div>
+<div class="pair"><p class="en">Nearest selects a nearby position that can cover some remaining floor.</p><p class="pron">발음: 니어리스트 설렉츠 어 니어바이 퍼지션 댓 캔 커버 섬 리메이닝 플로어.</p></div>
+<div class="pair"><p class="en">Whole-map sweep creates horizontal cleaning lanes across the entire map without dividing it into regions.</p><p class="pron">발음: 호울 맵 스윕 크리에이츠 호러잔털 클리닝 레인즈 어크로스 디 엔타이어 맵 위다웃 디바이딩 잇 인투 리전즈.</p></div>
+<div class="action"><b>구간: 장 안 00:16–00:36 | 전체 03:11–03:31</b><br>행동: 분할 전략과 방향 선택의 차이를 설명한다.</div>
+<div class="pair"><p class="en">Decomposed sweep divides the movement space where connectivity changes, then sweeps each region.</p><p class="pron">발음: 디컴포우즈드 스윕 디바이즈 더 무브먼트 스페이스 웨어 커넥티비티 체인지즈, 덴 스윕스 이치 리전.</p></div>
+<div class="pair"><p class="en">Direction choice keeps the same decomposition but compares several ways to sweep the current region.</p><p class="pron">발음: 디렉션 초이스 키프스 더 세임 디컴퍼지션 벗 컴페어즈 세버럴 웨이즈 투 스윕 더 커런트 리전.</p></div>
+<div class="pair"><p class="en">It considers the axis, lane order, and initial travel direction.</p><p class="pron">발음: 잇 컨시더즈 디 액시스, 레인 오더, 앤드 이니셜 트래벌 디렉션.</p></div>
+<div class="action"><b>구간: 장 안 00:36–00:55 | 전체 03:31–03:50</b><br>행동: 공통 조건으로 비교한다는 말 뒤에 다음 장으로 넘긴다.</div>
+<div class="pair"><p class="en">The fourth strategy is an extension of the third.</p><p class="pron">발음: 더 포어쓰 스트래터지 이즈 언 익스텐션 어브 더 써드.</p></div>
+<div class="pair"><p class="en">Every strategy uses the same robot body, brush footprint, connector search, and cost model.</p><p class="pron">발음: 에브리 스트래터지 유지즈 더 세임 로우밧 바디, 브러시 풋프린트, 커넥터 서치, 앤드 코스트 마들.</p></div>
+<div class="pair"><p class="en">This allows us to attribute differences to route organization rather than different physical assumptions.</p><p class="pron">발음: 디스 얼라우즈 어스 투 어트리뷰트 디퍼런시즈 투 루트 오거너제이션 래더 댄 디퍼런트 피지컬 어섬프션즈.</p></div>
+</section>
+<section id="s6"><h2>슬라이드 06 | BFS and Orientation-Aware A*</h2><div class="time">제목 발음: 비 에프 에스 앤드 오리엔테이션 어웨어 에이 스타<br>전체 영상 03:50–04:40 / 이 장 50초</div>
+<div class="action"><b>구간: 장 안 00:00–00:17 | 전체 03:50–04:07</b><br>행동: BFS와 A*의 역할을 구분해서 말한다.</div>
+<div class="pair"><p class="en">BFS and A-star support the cleaning strategies.</p><p class="pron">발음: 비 에프 에스 앤드 에이 스타 서포트 더 클리닝 스트래터지즈.</p></div>
+<div class="pair"><p class="en">BFS identifies connected areas and selects goals that are close in grid steps.</p><p class="pron">발음: 비 에프 에스 아이덴티파이즈 커넥티드 에어리어즈 앤드 설렉츠 고울즈 댓 아 클로우스 인 그리드 스텝스.</p></div>
+<div class="pair"><p class="en">A-star connects the current position to a chosen goal.</p><p class="pron">발음: 에이 스타 커넥츠 더 커런트 퍼지션 투 어 초우즌 고울.</p></div>
+<div class="pair"><p class="en">Its state includes row, column, and heading.</p><p class="pron">발음: 이츠 스테이트 인클루즈 로우, 칼럼, 앤드 헤딩.</p></div>
+<div class="action"><b>구간: 장 안 00:17–00:33 | 전체 04:07–04:23</b><br>행동: 행·열·방향이라는 세 상태를 짚는다.</div>
+<div class="pair"><p class="en">Heading matters because arriving at the same position from different directions can change the next turn cost.</p><p class="pron">발음: 헤딩 매터즈 비커즈 어라이빙 앳 더 세임 퍼지션 프럼 디퍼런트 디렉션즈 캔 체인지 더 넥스트 턴 코스트.</p></div>
+<div class="pair"><p class="en">The heuristic uses Manhattan distance multiplied by movement time per step, ignoring obstacles and turns.</p><p class="pron">발음: 더 휴리스틱 유지즈 맨해튼 디스턴스 멀터플라이드 바이 무브먼트 타임 퍼 스텝, 이그노어링 압스터클즈 앤드 턴즈.</p></div>
+<div class="action"><b>구간: 장 안 00:33–00:50 | 전체 04:23–04:40</b><br>행동: 한 연결의 최적해와 전체 청소 최적해가 다름을 강조한다.</div>
+<div class="pair"><p class="en">Importantly, an optimal connection between two selected positions is not an optimal full cleaning tour.</p><p class="pron">발음: 임포턴틀리, 언 압터멀 커넥션 비트윈 투 설렉티드 퍼지션즈 이즈 낫 언 압터멀 풀 클리닝 투어.</p></div>
+<div class="pair"><p class="en">The strategy still decides which goals or regions to visit next,</p><p class="pron">발음: 더 스트래터지 스틸 디사이즈 위치 고울즈 오어 리전즈 투 비짓 넥스트,</p></div>
+<div class="pair"><p class="en">and those decisions are heuristic rather than globally optimal.</p><p class="pron">발음: 앤드 도우즈 디시전즈 아 휴리스틱 래더 댄 글로우벌리 압터멀.</p></div>
+</section>
+<section id="s7"><h2>슬라이드 07 | Connectivity-Based Decomposition</h2><div class="time">제목 발음: 커넥티비티 베이스트 디컴퍼지션<br>전체 영상 04:40–05:30 / 이 장 50초</div>
+<div class="action"><b>구간: 장 안 00:00–00:16 | 전체 04:40–04:56</b><br>행동: 위에서 아래로 행을 훑는 모습을 손짓으로 표현한다.</div>
+<div class="pair"><p class="en">Our decomposition adapts the boustrophedon idea to a grid.</p><p class="pron">발음: 아워 디컴퍼지션 어댑츠 더 부스트러피던 아이디어 투 어 그리드.</p></div>
+<div class="pair"><p class="en">We first identify continuous traversable intervals in each row.</p><p class="pron">발음: 위 퍼스트 아이덴티파이 컨티뉴어스 트래버서블 인터벌즈 인 이치 로우.</p></div>
+<div class="pair"><p class="en">If intervals in consecutive rows connect one to one, they remain in the same region.</p><p class="pron">발음: 이프 인터벌즈 인 컨세큐티브 로우즈 커넥트 원 투 원, 데이 리메인 인 더 세임 리전.</p></div>
+<div class="action"><b>구간: 장 안 00:16–00:37 | 전체 04:56–05:17</b><br>행동: 갈라짐·합쳐짐 문장을 가리킨다.</div>
+<div class="pair"><p class="en">When an interval splits into several intervals, or several intervals merge, we start new regions.</p><p class="pron">발음: 웬 언 인터벌 스플리츠 인투 세버럴 인터벌즈, 오어 세버럴 인터벌즈 머지, 위 스타트 뉴 리전즈.</p></div>
+<div class="pair"><p class="en">This is based on graph connectivity rather than room names or arbitrary rectangles.</p><p class="pron">발음: 디스 이즈 베이스트 온 그래프 커넥티비티 래더 댄 룸 네임즈 오어 아비트레리 렉탱글즈.</p></div>
+<div class="pair"><p class="en">An L-shaped space can therefore remain a single region if its connectivity does not change during scanning.</p><p class="pron">발음: 언 엘 셰이프트 스페이스 캔 데어포어 리메인 어 싱글 리전 이프 이츠 커넥티비티 더즈 낫 체인지 듀어링 스캐닝.</p></div>
+<div class="action"><b>구간: 장 안 00:37–00:50 | 전체 05:17–05:30</b><br>행동: 구역 사이 연결 비용 때문에 항상 유리하지는 않다고 정리한다.</div>
+<div class="pair"><p class="en">After decomposition, the robot sweeps within a region and separately connects to the next one.</p><p class="pron">발음: 애프터 디컴퍼지션, 더 로우밧 스윕스 위딘 어 리전 앤드 세퍼럿리 커넥츠 투 더 넥스트 원.</p></div>
+<div class="pair"><p class="en">Those additional connections are one reason why decomposition is not always beneficial.</p><p class="pron">발음: 도우즈 어디셔널 커넥션즈 아 원 리즌 와이 디컴퍼지션 이즈 낫 올웨이즈 베너피셜.</p></div>
+</section>
+<section id="s8"><h2>슬라이드 08 | Turn Costs and Completion Conditions</h2><div class="time">제목 발음: 턴 코스츠 앤드 컴플리션 컨디션즈<br>전체 영상 05:30–06:15 / 이 장 45초</div>
+<div class="action"><b>구간: 장 안 00:00–00:17 | 전체 05:30–05:47</b><br>행동: 시간 수식을 왼쪽부터 가리킨다.</div>
+<div class="pair"><p class="en">We estimate task time as distance divided by speed,</p><p class="pron">발음: 위 에스터메이트 태스크 타임 애즈 디스턴스 디바이디드 바이 스피드,</p></div>
+<div class="pair"><p class="en">plus the number of ninety-degree turn units multiplied by turn time.</p><p class="pron">발음: 플러스 더 넘버 어브 나인티 디그리 턴 유니츠 멀터플라이드 바이 턴 타임.</p></div>
+<div class="pair"><p class="en">Speed is set to zero point two five meters per second, and one quarter-turn takes one second.</p><p class="pron">발음: 스피드 이즈 셋 투 지어로우 포인트 투 파이브 미터즈 퍼 세컨드, 앤드 원 쿼터 턴 테이크스 원 세컨드.</p></div>
+<div class="action"><b>구간: 장 안 00:17–00:31 | 전체 05:47–06:01</b><br>행동: 0.25m/s와 회전 1초를 읽는다.</div>
+<div class="pair"><p class="en">A U-turn counts as two quarter-turns.</p><p class="pron">발음: 어 유 턴 카운츠 애즈 투 쿼터 턴즈.</p></div>
+<div class="pair"><p class="en">The initial heading is free.</p><p class="pron">발음: 디 이니셜 헤딩 이즈 프리.</p></div>
+<div class="pair"><p class="en">We also check which samples the main route missed, perform repair cleaning,</p><p class="pron">발음: 위 올소우 체크 위치 샘플즈 더 메인 루트 미스트, 퍼폼 리페어 클리닝,</p></div>
+<div class="pair"><p class="en">and return to the starting dock.</p><p class="pron">발음: 앤드 리턴 투 더 스타팅 닥.</p></div>
+<div class="action"><b>구간: 장 안 00:31–00:45 | 전체 06:01–06:15</b><br>행동: 보충 청소·복귀까지 포함하며 제품 실측값은 아니라고 설명한다.</div>
+<div class="pair"><p class="en">All of that movement is included.</p><p class="pron">발음: 올 어브 댓 무브먼트 이즈 인클루디드.</p></div>
+<div class="pair"><p class="en">A strategy cannot appear better simply by hiding its repair or return costs.</p><p class="pron">발음: 어 스트래터지 캐낫 어피어 베터 심플리 바이 하이딩 이츠 리페어 오어 리턴 코스츠.</p></div>
+<div class="pair"><p class="en">These values are shared experimental assumptions, not measurements from a commercial vacuum.</p><p class="pron">발음: 디즈 밸류즈 아 셰어드 익스페리멘털 어섬프션즈, 낫 메저먼츠 프럼 어 커머셜 배큐엄.</p></div>
+</section>
+<section id="s9"><h2>슬라이드 09 | Computational Cost</h2><div class="time">제목 발음: 컴퓨테이셔널 코스트<br>전체 영상 06:15–07:00 / 이 장 45초</div>
+<div class="action"><b>구간: 장 안 00:00–00:12 | 전체 06:15–06:27</b><br>행동: V는 위치 수, E는 간선 수라고 말하며 시작한다.</div>
+<div class="pair"><p class="en">Here, V is the number of traversable center positions and E is the number of movement edges.</p><p class="pron">발음: 히어, 브이 이즈 더 넘버 어브 트래버서블 센터 퍼지션즈 앤드 이 이즈 더 넘버 어브 무브먼트 에지즈.</p></div>
+<div class="pair"><p class="en">A single BFS takes time proportional to V plus E.</p><p class="pron">발음: 어 싱글 비 에프 에스 테이크스 타임 프러포셔널 투 브이 플러스 이.</p></div>
+<div class="action"><b>구간: 장 안 00:12–00:29 | 전체 06:27–06:44</b><br>행동: BFS·A*·분할의 개별 비용을 차례로 가리킨다.</div>
+<div class="pair"><p class="en">Orientation-aware A-star uses a priority queue, giving the displayed worst-case bound for one connection.</p><p class="pron">발음: 오리엔테이션 어웨어 에이 스타 유지즈 어 프라이오러티 큐, 기빙 더 디스플레이드 워스트 케이스 바운드 포어 원 커넥션.</p></div>
+<div class="pair"><p class="en">Decomposition also includes sorting.</p><p class="pron">발음: 디컴퍼지션 올소우 인클루즈 소팅.</p></div>
+<div class="pair"><p class="en">Direction choice evaluates eight candidate sweeps for each region,</p><p class="pron">발음: 디렉션 초이스 이밸류에이츠 에이트 캔디딧 스윕스 포어 이치 리전,</p></div>
+<div class="pair"><p class="en">so it requires more computation than the basic decomposed strategy.</p><p class="pron">발음: 소우 잇 리콰이어즈 모어 캄퓨테이션 댄 더 베이식 디컴포우즈드 스트래터지.</p></div>
+<div class="action"><b>구간: 장 안 00:29–00:45 | 전체 06:44–07:00</b><br>행동: 수식 하나가 전체 계획 시간은 아니라는 설명을 끝내고 넘긴다.</div>
+<div class="pair"><p class="en">These bounds describe individual components, not the complete cleaning run.</p><p class="pron">발음: 디즈 바운즈 디스크라이브 인더비주얼 컴포우넌츠, 낫 더 컴플리트 클리닝 런.</p></div>
+<div class="pair"><p class="en">Total planning cost also depends on the number of connector calls, expanded search states, and repair targets.</p><p class="pron">발음: 토우틀 플래닝 코스트 올소우 디펜즈 온 더 넘버 어브 커넥터 콜즈, 익스팬디드 서치 스테이츠, 앤드 리페어 타깃츠.</p></div>
+<div class="pair"><p class="en">We therefore record measured computation time separately from route quality.</p><p class="pron">발음: 위 데어포어 리코드 메저드 캄퓨테이션 타임 세퍼럿리 프럼 루트 퀄러티.</p></div>
+</section>
+<section id="s10"><h2>슬라이드 10 | Cleaning Experiment Design</h2><div class="time">제목 발음: 클리닝 익스페러먼트 디자인<br>전체 영상 07:00–07:40 / 이 장 40초</div>
+<div class="action"><b>구간: 장 안 00:00–00:11 | 전체 07:00–07:11</b><br>행동: 지도 종류와 12개 지도라는 수를 가리킨다.</div>
+<div class="pair"><p class="en">The four structures are a rectangle, an L-shaped space, a furnished room,</p><p class="pron">발음: 더 포어 스트럭처즈 아 어 렉탱글, 언 엘 셰이프트 스페이스, 어 퍼니시트 룸,</p></div>
+<div class="pair"><p class="en">and multiple rooms connected by doorways.</p><p class="pron">발음: 앤드 멀터플 룸즈 커넥티드 바이 도어웨이즈.</p></div>
+<div class="pair"><p class="en">Each has three size variants, giving twelve maps.</p><p class="pron">발음: 이치 해즈 쓰리 사이즈 베어리언츠, 기빙 트웰브 맵스.</p></div>
+<div class="action"><b>구간: 장 안 00:11–00:25 | 전체 07:11–07:25</b><br>행동: 144회와 추가 12회를 연결해 총 156회라고 설명한다.</div>
+<div class="pair"><p class="en">We run four strategies three times on every map, producing one hundred forty-four runs.</p><p class="pron">발음: 위 런 포어 스트래터지즈 쓰리 타임즈 온 에브리 맵, 프러듀싱 원 헌드러드 포티 포어 런즈.</p></div>
+<div class="pair"><p class="en">Another twelve runs remove turn cost during planning, giving one hundred fifty-six runs in total.</p><p class="pron">발음: 어나더 트웰브 런즈 리무브 턴 코스트 듀어링 플래닝, 기빙 원 헌드러드 피프티 식스 런즈 인 토우틀.</p></div>
+<div class="pair"><p class="en">The strategies are deterministic.</p><p class="pron">발음: 더 스트래터지즈 아 디터미니스틱.</p></div>
+<div class="action"><b>구간: 장 안 00:25–00:40 | 전체 07:25–07:40</b><br>행동: 반복은 성공 확률이 아니라 계산 시간 중앙값을 위한 것이라고 강조한다.</div>
+<div class="pair"><p class="en">Repeating them does not estimate a success probability; it provides a median computation time under system variability.</p><p class="pron">발음: 리피팅 뎀 더즈 낫 에스터밋 어 석세스 프라버빌러티; 잇 프러바이즈 어 미디언 캄퓨테이션 타임 언더 시스템 베어리어빌러티.</p></div>
+<div class="pair"><p class="en">Computation includes preprocessing and planning, but excludes plotting and file export.</p><p class="pron">발음: 캄퓨테이션 인클루즈 프리프로세싱 앤드 플래닝, 벗 익스클루즈 플라팅 앤드 파일 엑스포트.</p></div>
+<div class="pair"><p class="en">Travel quality and computation time are different measurements.</p><p class="pron">발음: 트래벌 퀄러티 앤드 캄퓨테이션 타임 아 디퍼런트 메저먼츠.</p></div>
+</section>
+<section id="s11"><h2>슬라이드 11 | Experiment Video 1: Cleaning Routes</h2><div class="time">제목 발음: 익스페러먼트 비디오 원: 클리닝 루츠<br>전체 영상 07:40–08:50 / 이 장 70초</div>
+<div class="action"><b>구간: 장 안 00:00–00:05 | 전체 07:40–07:45</b><br>행동: 재생 전: 영상 슬라이드를 유지하며 첫 문장을 읽는다. 아직 영상을 클릭하지 않는다.</div>
+<div class="pair"><p class="en">Now we will watch the saved cleaning routes.</p><p class="pron">발음: 나우 위 윌 와치 더 세이브드 클리닝 루츠.</p></div>
+<div class="action"><b>구간: 장 안 00:05–00:50 | 전체 07:45–08:30</b><br>행동: 재생 시작: 영상의 왼쪽 지도 부분을 클릭한다. 45초 동안 아래 대본을 말하며 화면을 가리킨다. 다음 장으로 넘기지 않는다.</div>
+<div class="pair"><p class="en">All four panels use the same multi-room map and the same estimated task clock.</p><p class="pron">발음: 올 포어 패널즈 유즈 더 세임 멀티 룸 맵 앤드 더 세임 에스터메이티드 태스크 클락.</p></div>
+<div class="pair"><p class="en">Blue indicates cleaned samples, and orange marks the robot.</p><p class="pron">발음: 블루 인디케이츠 클린드 샘플즈, 앤드 오린지 마크스 더 로우밧.</p></div>
+<div class="pair"><p class="en">The whole-map sweep sometimes crosses between rooms to connect lanes at similar heights.</p><p class="pron">발음: 더 호울 맵 스윕 섬타임즈 크로시즈 비트윈 룸즈 투 커넥트 레인즈 앳 시밀러 하이츠.</p></div>
+<div class="pair"><p class="en">Region decomposition groups more of the work within one region.</p><p class="pron">발음: 리전 디컴퍼지션 그룹스 모어 어브 더 워크 위딘 원 리전.</p></div>
+<div class="pair"><p class="en">Direction choice additionally changes how individual regions are swept.</p><p class="pron">발음: 디렉션 초이스 어디셔널리 체인지즈 하우 인더비주얼 리전즈 아 스웹트.</p></div>
+<div class="pair"><p class="en">A strategy that finishes early remains at the dock while the others continue.</p><p class="pron">발음: 어 스트래터지 댓 피니시즈 얼리 리메인즈 앳 더 닥 와일 디 어더즈 컨티뉴.</p></div>
+<div class="pair"><p class="en">This is accelerated playback of simulation data, not footage of a physical robot or a</p><p class="pron">발음: 디스 이즈 액셀러레이티드 플레이백 어브 시뮬레이션 데이터, 낫 푸티지 어브 어 피지컬 로우밧 오어 어</p></div>
+<div class="pair"><p class="en">measurement of real-time execution.</p><p class="pron">발음: 메저먼트 어브 리얼 타임 엑시큐션.</p></div>
+<div class="action"><b>구간: 장 안 00:50–01:10 | 전체 08:30–08:50</b><br>행동: 영상 종료 후: 영상이 멈춘 것을 확인한다. 마지막 설명을 마치고 오른쪽 화살표로 다음 장으로 넘긴다.</div>
+<div class="pair"><p class="en">Next, we compare the complete task times, including repair and return.</p><p class="pron">발음: 넥스트, 위 컴페어 더 컴플리트 태스크 타임즈, 인클루딩 리페어 앤드 리턴.</p></div>
+</section>
+<section id="s12"><h2>슬라이드 12 | Results Depend on Floor Structure</h2><div class="time">제목 발음: 리절츠 디펜드 온 플로어 스트럭처<br>전체 영상 08:50–09:45 / 이 장 55초</div>
+<div class="action"><b>구간: 장 안 00:00–00:17 | 전체 08:50–09:07</b><br>행동: 범례를 가리켜 회색=여러 방, 파랑=가구임을 알려 준다.</div>
+<div class="pair"><p class="en">On the multi-room base map, whole-map sweep takes six hundred fifteen point two seconds.</p><p class="pron">발음: 온 더 멀티 룸 베이스 맵, 호울 맵 스윕 테이크스 식스 헌드러드 피프틴 포인트 투 세컨즈.</p></div>
+<div class="pair"><p class="en">Decomposed sweep takes four hundred seventy-nine point two seconds,</p><p class="pron">발음: 디컴포우즈드 스윕 테이크스 포어 헌드러드 세븐티 나인 포인트 투 세컨즈,</p></div>
+<div class="pair"><p class="en">and direction choice takes four hundred fifty-five point six seconds.</p><p class="pron">발음: 앤드 디렉션 초이스 테이크스 포어 헌드러드 피프티 파이브 포인트 식스 세컨즈.</p></div>
+<div class="action"><b>구간: 장 안 00:17–00:34 | 전체 09:07–09:24</b><br>행동: 구역 분할·방향 선택의 여러 방 막대를 가리킨다.</div>
+<div class="pair"><p class="en">Grouping work within regions reduces unnecessary travel between rooms.</p><p class="pron">발음: 그루핑 워크 위딘 리전즈 리듀시즈 언네서세리 트래벌 비트윈 룸즈.</p></div>
+<div class="pair"><p class="en">However, the furnished base map gives a different result.</p><p class="pron">발음: 하우에버, 더 퍼니시트 베이스 맵 기브즈 어 디퍼런트 리절트.</p></div>
+<div class="pair"><p class="en">Nearest takes four hundred ninety-nine point eight seconds, while direction choice takes five hundred thirty-four seconds.</p><p class="pron">발음: 니어리스트 테이크스 포어 헌드러드 나인티 나인 포인트 에이트 세컨즈, 와일 디렉션 초이스 테이크스 파이브 헌드러드 써티 포어 세컨즈.</p></div>
+<div class="action"><b>구간: 장 안 00:34–00:55 | 전체 09:24–09:45</b><br>행동: 가구에서 근접 선택이 더 빠른 반례를 가리키고 결론을 말한다.</div>
+<div class="pair"><p class="en">Entering small regions, connecting their paths, and repairing boundary coverage can outweigh the benefit of structured sweeping.</p><p class="pron">발음: 엔터링 스몰 리전즈, 커넥팅 데어 패쓰스, 앤드 리페어링 바운더리 커버리지 캔 아웃웨이 더 베너핏 어브 스트럭처드 스위핑.</p></div>
+<div class="pair"><p class="en">The conclusion is therefore conditional: a more elaborate strategy is not automatically better.</p><p class="pron">발음: 더 컨클루전 이즈 데어포어 컨디셔널: 어 모어 일래버럿 스트래터지 이즈 낫 오터매티컬리 베터.</p></div>
+<div class="pair"><p class="en">Floor structure and connection costs determine which strategy is preferable.</p><p class="pron">발음: 플로어 스트럭처 앤드 커넥션 코스츠 디터민 위치 스트래터지 이즈 프레퍼러블.</p></div>
+</section>
+<section id="s13"><h2>슬라이드 13 | Why Distance Alone Is Not Enough</h2><div class="time">제목 발음: 와이 디스턴스 얼로운 이즈 낫 이너프<br>전체 영상 09:45–10:35 / 이 장 50초</div>
+<div class="action"><b>구간: 장 안 00:00–00:16 | 전체 09:45–10:01</b><br>행동: 표의 Ignored와 Included 두 행을 가리킨다.</div>
+<div class="pair"><p class="en">We isolate the effect of turn cost using the direction-choice strategy on the furnished base map.</p><p class="pron">발음: 위 아이설레이트 디 이펙트 어브 턴 코스트 유징 더 디렉션 초이스 스트래터지 온 더 퍼니시트 베이스 맵.</p></div>
+<div class="pair"><p class="en">When planning ignores turns, the route is one hundred eight meters long and has one</p><p class="pron">발음: 웬 플래닝 이그노어즈 턴즈, 더 루트 이즈 원 헌드러드 에이트 미터즈 롱 앤드 해즈 원</p></div>
+<div class="pair"><p class="en">hundred seventy-three quarter-turn units.</p><p class="pron">발음: 헌드러드 세븐티 쓰리 쿼터 턴 유니츠.</p></div>
+<div class="action"><b>구간: 장 안 00:16–00:32 | 전체 10:01–10:17</b><br>행동: 거리 108→111, 회전 173→90, 시간 605→534를 순서대로 짚는다.</div>
+<div class="pair"><p class="en">When planning considers turns, distance increases to one hundred eleven meters,</p><p class="pron">발음: 웬 플래닝 컨시더즈 턴즈, 디스턴스 인크리시즈 투 원 헌드러드 일레븐 미터즈,</p></div>
+<div class="pair"><p class="en">but the turn count drops to ninety.</p><p class="pron">발음: 벗 더 턴 카운트 드랍스 투 나인티.</p></div>
+<div class="pair"><p class="en">Evaluating both routes with the same turn time gives six hundred five seconds versus five</p><p class="pron">발음: 이밸류에이팅 보우쓰 루츠 위드 더 세임 턴 타임 기브즈 식스 헌드러드 파이브 세컨즈 버서스 파이브</p></div>
+<div class="pair"><p class="en">hundred thirty-four seconds.</p><p class="pron">발음: 헌드러드 써티 포어 세컨즈.</p></div>
+<div class="action"><b>구간: 장 안 00:32–00:50 | 전체 10:17–10:35</b><br>행동: 국소 선택의 전역 최적성 한계를 말하고 넘긴다.</div>
+<div class="pair"><p class="en">Three extra meters cost less than eighty-three avoided turn units.</p><p class="pron">발음: 쓰리 엑스트러 미터즈 코스트 레스 댄 에이티 쓰리 어보이디드 턴 유니츠.</p></div>
+<div class="pair"><p class="en">However, the direction decision only optimizes the current region.</p><p class="pron">발음: 하우에버, 더 디렉션 디시전 온리 압터마이즈즈 더 커런트 리전.</p></div>
+<div class="pair"><p class="en">It does not guarantee the best next-region connection, repair, or final return.</p><p class="pron">발음: 잇 더즈 낫 개런티 더 베스트 넥스트 리전 커넥션, 리페어, 오어 파이널 리턴.</p></div>
+<div class="pair"><p class="en">We also retain cases where direction choice is slower.</p><p class="pron">발음: 위 올소우 리테인 케이시즈 웨어 디렉션 초이스 이즈 슬로우어.</p></div>
+</section>
+<section id="s14"><h2>슬라이드 14 | Simulated LiDAR-Based Local 2D SLAM</h2><div class="time">제목 발음: 시뮬레이티드 라이다 베이스트 로우컬 투 디 슬램<br>전체 영상 10:35–11:20 / 이 장 45초</div>
+<div class="action"><b>구간: 장 안 00:00–00:13 | 전체 10:35–10:48</b><br>행동: 앞 실험은 정확한 지도를 가정했다고 전환한다.</div>
+<div class="pair"><p class="en">The cleaning experiments so far assume a known map.</p><p class="pron">발음: 더 클리닝 익스페러먼츠 소우 파 어슘 어 노운 맵.</p></div>
+<div class="pair"><p class="en">We then add a simplified local two-dimensional SLAM system.</p><p class="pron">발음: 위 덴 애드 어 심플러파이드 로우컬 투 디멘셔널 슬램 시스템.</p></div>
+<div class="pair"><p class="en">The simulated LiDAR measures distances around the robot.</p><p class="pron">발음: 더 시뮬레이티드 라이다 메저즈 디스턴시즈 어라운드 더 로우밧.</p></div>
+<div class="pair"><p class="en">No camera images are used.</p><p class="pron">발음: 노우 캐머러 이미지즈 아 유즈드.</p></div>
+<div class="action"><b>구간: 장 안 00:13–00:30 | 전체 10:48–11:05</b><br>행동: 카메라가 아닌 가상 LiDAR를 쓴다고 말한다.</div>
+<div class="pair"><p class="en">The estimator receives noisy movement information and sensor ranges, then updates both position and map.</p><p class="pron">발음: 디 에스터메이터 리시브즈 노이지 무브먼트 인퍼메이션 앤드 센서 레인지즈, 덴 업데이츠 보우쓰 퍼지션 앤드 맵.</p></div>
+<div class="pair"><p class="en">We provide the initial pose and map-array dimensions to establish a coordinate frame.</p><p class="pron">발음: 위 프러바이드 디 이니셜 포우즈 앤드 맵 어레이 디멘션즈 투 이스태블리시 어 코오디넛 프레임.</p></div>
+<div class="pair"><p class="en">Later ground-truth positions and wall locations are not supplied to the estimator.</p><p class="pron">발음: 레이터 그라운드 트루쓰 퍼지션즈 앤드 월 로우케이션즈 아 낫 서플라이드 투 디 에스터메이터.</p></div>
+<div class="action"><b>구간: 장 안 00:30–00:45 | 전체 11:05–11:20</b><br>행동: 초기 자세는 알려져 있고 전역 루프 폐쇄는 제외한다고 정리한다.</div>
+<div class="pair"><p class="en">We do not implement global loop closure, which would recognize a revisited place and adjust</p><p class="pron">발음: 위 두 낫 임플러먼트 글로우벌 루프 클로우저, 위치 우드 레커그나이즈 어 리비지티드 플레이스 앤드 어저스트</p></div>
+<div class="pair"><p class="en">the wider map and past trajectory.</p><p class="pron">발음: 더 와이더 맵 앤드 패스트 트러젝터리.</p></div>
+<div class="pair"><p class="en">This is an educational local SLAM implementation, not a complete commercial navigation system.</p><p class="pron">발음: 디스 이즈 언 에주케이셔널 로우컬 슬램 임플러멘테이션, 낫 어 컴플리트 커머셜 내비게이션 시스템.</p></div>
+</section>
+<section id="s15"><h2>슬라이드 15 | From Observations to a Map</h2><div class="time">제목 발음: 프럼 압저베이션즈 투 어 맵<br>전체 영상 11:20–12:15 / 이 장 55초</div>
+<div class="action"><b>구간: 장 안 00:00–00:21 | 전체 11:20–11:41</b><br>행동: 관측→예측→보정→지도 갱신 순서를 손가락으로 센다.</div>
+<div class="pair"><p class="en">The pipeline has four stages: sensing, prediction, correction, and map integration.</p><p class="pron">발음: 더 파이프라인 해즈 포어 스테이지즈: 센싱, 프리딕션, 커렉션, 앤드 맵 인티그레이션.</p></div>
+<div class="pair"><p class="en">The simulated sensor measures one hundred eighty directions with a maximum range of twelve grid cells.</p><p class="pron">발음: 더 시뮬레이티드 센서 메저즈 원 헌드러드 에이티 디렉션즈 위드 어 맥시멈 레인지 어브 트웰브 그리드 셀즈.</p></div>
+<div class="pair"><p class="en">We add range noise, movement noise, rotation noise, and a two point five percent forward bias.</p><p class="pron">발음: 위 애드 레인지 노이즈, 무브먼트 노이즈, 로우테이션 노이즈, 앤드 어 투 포인트 파이브 퍼센트 포워드 바이어스.</p></div>
+<div class="action"><b>구간: 장 안 00:21–00:40 | 전체 11:41–12:00</b><br>행동: 광선 통과 칸과 벽 끝점의 차이를 설명한다.</div>
+<div class="pair"><p class="en">Odometry alone therefore accumulates error.</p><p class="pron">발음: 오다머트리 얼로운 데어포어 어큐뮬레이츠 에러.</p></div>
+<div class="pair"><p class="en">The correction step aligns the observed surfaces with earlier wall observations.</p><p class="pron">발음: 더 커렉션 스텝 얼라인즈 디 업저브드 서피시즈 위드 얼리어 월 압저베이션즈.</p></div>
+<div class="pair"><p class="en">We then update an occupancy grid using log odds.</p><p class="pron">발음: 위 덴 업데이트 언 아큐펀시 그리드 유징 로그 아즈.</p></div>
+<div class="pair"><p class="en">Cells crossed by a ray receive free-space evidence, while a detected wall endpoint receives occupied evidence.</p><p class="pron">발음: 셀즈 크로스트 바이 어 레이 리시브 프리 스페이스 에비던스, 와일 어 디텍티드 월 엔드포인트 리시브즈 아큐파이드 에비던스.</p></div>
+<div class="action"><b>구간: 장 안 00:40–00:55 | 전체 12:00–12:15</b><br>행동: 정답 지도는 센서 생성·평가에만 쓰인다고 강조한다.</div>
+<div class="pair"><p class="en">A maximum-range reading does not create a wall at its endpoint.</p><p class="pron">발음: 어 맥시멈 레인지 리딩 더즈 낫 크리에이트 어 월 앳 이츠 엔드포인트.</p></div>
+<div class="pair"><p class="en">Ground truth generates the synthetic measurements and supports evaluation;</p><p class="pron">발음: 그라운드 트루쓰 제너레이츠 더 신쎄틱 메저먼츠 앤드 서포츠 이밸류에이션;</p></div>
+<div class="pair"><p class="en">it is not used as a hidden answer inside the estimator.</p><p class="pron">발음: 잇 이즈 낫 유즈드 애즈 어 히든 앤서 인사이드 디 에스터메이터.</p></div>
+</section>
+<section id="s16"><h2>슬라이드 16 | Improving Position Correction</h2><div class="time">제목 발음: 임프루빙 퍼지션 커렉션<br>전체 영상 12:15–13:10 / 이 장 55초</div>
+<div class="action"><b>구간: 장 안 00:00–00:19 | 전체 12:15–12:34</b><br>행동: 최초 보정 방식에서 오차가 커졌다는 문제를 설명한다.</div>
+<div class="pair"><p class="en">Our first version sometimes made position estimates worse.</p><p class="pron">발음: 아워 퍼스트 버전 섬타임즈 메이드 퍼지션 에스터미츠 워스.</p></div>
+<div class="pair"><p class="en">Cell-based scores could not distinguish small changes in position.</p><p class="pron">발음: 셀 베이스트 스코어즈 쿠드 낫 디스팅귀시 스몰 체인지즈 인 퍼지션.</p></div>
+<div class="pair"><p class="en">Matching individual points also produced sliding along a wall,</p><p class="pron">발음: 매칭 인더비주얼 포인츠 올소우 프러듀스트 슬라이딩 얼롱 어 월,</p></div>
+<div class="pair"><p class="en">because successive scans do not necessarily observe the same physical points.</p><p class="pron">발음: 비커즈 석세시브 스캔즈 두 낫 네서세럴리 업저브 더 세임 피지컬 포인츠.</p></div>
+<div class="action"><b>구간: 장 안 00:19–00:32 | 전체 12:34–12:47</b><br>행동: 벽에 수직인 거리와 벽을 따라 움직이는 방향을 손짓으로 구분한다.</div>
+<div class="pair"><p class="en">We changed to continuous point-to-line ICP.</p><p class="pron">발음: 위 체인지드 투 컨티뉴어스 포인트 투 라인 아이 씨 피.</p></div>
+<div class="pair"><p class="en">Nearby observations estimate a wall normal, and least squares reduces distance perpendicular to that wall.</p><p class="pron">발음: 니어바이 압저베이션즈 에스터밋 어 월 노멀, 앤드 리스트 스퀘어즈 리듀시즈 디스턴스 퍼펜디큘러 투 댓 월.</p></div>
+<div class="pair"><p class="en">Another important issue is observability.</p><p class="pron">발음: 어나더 임포턴트 이슈 이즈 업저버빌러티.</p></div>
+<div class="action"><b>구간: 장 안 00:32–00:55 | 전체 12:47–13:10</b><br>행동: 불확실한 관측에서는 보정을 거절한다는 규칙을 말한다.</div>
+<div class="pair"><p class="en">If only one wall direction is visible, the sensor may not reveal how far the</p><p class="pron">발음: 이프 온리 원 월 디렉션 이즈 비저블, 더 센서 메이 낫 리빌 하우 파 더</p></div>
+<div class="pair"><p class="en">robot moved along the wall.</p><p class="pron">발음: 로우밧 무브드 얼롱 더 월.</p></div>
+<div class="pair"><p class="en">We detect this weak geometry and reject the correction.</p><p class="pron">발음: 위 디텍트 디스 위크 지아머트리 앤드 리젝트 더 커렉션.</p></div>
+<div class="pair"><p class="en">Too few correspondences or an excessive correction also cause the system to keep its odometry prediction.</p><p class="pron">발음: 투 퓨 코러스판던시즈 오어 언 익세시브 커렉션 올소우 코즈 더 시스템 투 키프 이츠 오다머트리 프리딕션.</p></div>
+</section>
+<section id="s17"><h2>슬라이드 17 | Experiment Video 2: Mapping and Pose</h2><div class="time">제목 발음: 익스페러먼트 비디오 투: 매핑 앤드 포우즈<br>전체 영상 13:10–14:15 / 이 장 65초</div>
+<div class="action"><b>구간: 장 안 00:00–00:05 | 전체 13:10–13:15</b><br>행동: 재생 전: 영상 슬라이드를 유지하며 첫 문장을 읽는다. 아직 영상을 클릭하지 않는다.</div>
+<div class="pair"><p class="en">The second video shows mapping and position correction.</p><p class="pron">발음: 더 세컨드 비디오 쇼우즈 매핑 앤드 퍼지션 커렉션.</p></div>
+<div class="action"><b>구간: 장 안 00:05–00:45 | 전체 13:15–13:55</b><br>행동: 재생 시작: 영상의 왼쪽 지도 부분을 클릭한다. 40초 동안 아래 대본을 말하며 화면을 가리킨다. 다음 장으로 넘기지 않는다.</div>
+<div class="pair"><p class="en">On the left, white means free-space evidence, black means occupied evidence,</p><p class="pron">발음: 온 더 레프트, 와이트 민즈 프리 스페이스 에비던스, 블랙 민즈 아큐파이드 에비던스,</p></div>
+<div class="pair"><p class="en">and gray indicates uncertain or unobserved cells.</p><p class="pron">발음: 앤드 그레이 인디케이츠 언서튼 오어 언업저브드 셀즈.</p></div>
+<div class="pair"><p class="en">The map develops as observations arrive.</p><p class="pron">발음: 더 맵 디벨럽스 애즈 압저베이션즈 어라이브.</p></div>
+<div class="pair"><p class="en">On the right, black is the ground-truth trajectory, orange is odometry alone,</p><p class="pron">발음: 온 더 라이트, 블랙 이즈 더 그라운드 트루쓰 트러젝터리, 오린지 이즈 오다머트리 얼로운,</p></div>
+<div class="pair"><p class="en">and blue is the SLAM-corrected estimate.</p><p class="pron">발음: 앤드 블루 이즈 더 슬램 커렉티드 에스터밋.</p></div>
+<div class="pair"><p class="en">The orange trajectory drifts, while the corrected trajectory remains closer to the reference.</p><p class="pron">발음: 디 오린지 트러젝터리 드리프츠, 와일 더 커렉티드 트러젝터리 리메인즈 클로우서 투 더 레퍼런스.</p></div>
+<div class="pair"><p class="en">This replay follows the actual observation and correction sequence and was checked against the saved estimates.</p><p class="pron">발음: 디스 리플레이 팔로우즈 디 액추얼 압저베이션 앤드 커렉션 시퀀스 앤드 워즈 체크트 어겐스트 더 세이브드 에스터미츠.</p></div>
+<div class="pair"><p class="en">It is not an artificially redrawn ideal path.</p><p class="pron">발음: 잇 이즈 낫 언 아티피셜리 리드론 아이디얼 패쓰.</p></div>
+<div class="action"><b>구간: 장 안 00:45–01:05 | 전체 13:55–14:15</b><br>행동: 영상 종료 후: 영상이 멈춘 것을 확인한다. 마지막 설명을 마치고 오른쪽 화살표로 다음 장으로 넘긴다.</div>
+<div class="pair"><p class="en">We also test other seeds rather than using this one example as the entire evaluation.</p><p class="pron">발음: 위 올소우 테스트 어더 시즈 래더 댄 유징 디스 원 이그잼플 애즈 디 엔타이어 이밸류에이션.</p></div>
+</section>
+<section id="s18"><h2>슬라이드 18 | SLAM and Estimated-Map Evaluation</h2><div class="time">제목 발음: 슬램 앤드 에스터메이티드 맵 이밸류에이션<br>전체 영상 14:15–15:00 / 이 장 45초</div>
+<div class="action"><b>구간: 장 안 00:00–00:17 | 전체 14:15–14:32</b><br>행동: 두 환경과 시드 0·1·7을 가리킨다.</div>
+<div class="pair"><p class="en">We use an empty rectangle and a room with a protruding obstacle.</p><p class="pron">발음: 위 유즈 언 엠프티 렉탱글 앤드 어 룸 위드 어 프로트루딩 압스터클.</p></div>
+<div class="pair"><p class="en">Seeds zero, one, and seven produce six fixed runs, each with one hundred seven steps.</p><p class="pron">발음: 시즈 지어로우, 원, 앤드 세븐 프러듀스 식스 픽스트 런즈, 이치 위드 원 헌드러드 세븐 스텝스.</p></div>
+<div class="pair"><p class="en">Both estimators receive the same observations and noisy movement within each run.</p><p class="pron">발음: 보우쓰 에스터메이터즈 리시브 더 세임 압저베이션즈 앤드 노이지 무브먼트 위딘 이치 런.</p></div>
+<div class="action"><b>구간: 장 안 00:17–00:30 | 전체 14:32–14:45</b><br>행동: 6회·107단계·48개 청소 경로를 구분해 읽는다.</div>
+<div class="pair"><p class="en">We then plan cleaning on the ground-truth map and the estimated map, using all four strategies.</p><p class="pron">발음: 위 덴 플랜 클리닝 온 더 그라운드 트루쓰 맵 앤드 디 에스터메이티드 맵, 유징 올 포어 스트래터지즈.</p></div>
+<div class="pair"><p class="en">This produces forty-eight routes.</p><p class="pron">발음: 디스 프러듀시즈 포티 에이트 루츠.</p></div>
+<div class="pair"><p class="en">Unknown cells in the estimated map are treated as obstacles.</p><p class="pron">발음: 언노운 셀즈 인 디 에스터메이티드 맵 아 트리티드 애즈 압스터클즈.</p></div>
+<div class="action"><b>구간: 장 안 00:30–00:45 | 전체 14:45–15:00</b><br>행동: 청소 중 추가 위치 오차를 넣지 않은 지도 품질 실험임을 강조한다.</div>
+<div class="pair"><p class="en">During the cleaning evaluation, we do not add further execution-time pose noise.</p><p class="pron">발음: 듀어링 더 클리닝 이밸류에이션, 위 두 낫 애드 퍼더 엑시큐션 타임 포우즈 노이즈.</p></div>
+<div class="pair"><p class="en">This isolates map-quality effects.</p><p class="pron">발음: 디스 아이설레이츠 맵 퀄러티 이펙츠.</p></div>
+<div class="pair"><p class="en">It does not test a complete closed-loop robot that continuously localizes, controls its motors,</p><p class="pron">발음: 잇 더즈 낫 테스트 어 컴플리트 클로우즈드 루프 로우밧 댓 컨티뉴어슬리 로우컬라이즈즈, 컨트롤즈 이츠 모우터즈,</p></div>
+<div class="pair"><p class="en">and avoids new obstacles during cleaning.</p><p class="pron">발음: 앤드 어보이즈 뉴 압스터클즈 듀어링 클리닝.</p></div>
+</section>
+<section id="s19"><h2>슬라이드 19 | Lower Position Error in Six Conditions</h2><div class="time">제목 발음: 로우어 퍼지션 에러 인 식스 컨디션즈<br>전체 영상 15:00–15:55 / 이 장 55초</div>
+<div class="action"><b>구간: 장 안 00:00–00:18 | 전체 15:00–15:18</b><br>행동: 표의 이동량 누적 열과 SLAM 보정 열을 차례로 가리킨다.</div>
+<div class="pair"><p class="en">We measure position accuracy using root mean squared error over the recorded steps.</p><p class="pron">발음: 위 메저 퍼지션 애큐러시 유징 루트 민 스퀘어드 에러 오우버 더 리코디드 스텝스.</p></div>
+<div class="pair"><p class="en">The initial coordinate frame stays fixed.</p><p class="pron">발음: 디 이니셜 코오디넛 프레임 스테이즈 픽스트.</p></div>
+<div class="pair"><p class="en">We do not rotate or translate the final estimated trajectory afterward to make its error smaller.</p><p class="pron">발음: 위 두 낫 로우테이트 오어 트랜슬레이트 더 파이널 에스터메이티드 트러젝터리 애프터워드 투 메이크 이츠 에러 스몰러.</p></div>
+<div class="action"><b>구간: 장 안 00:18–00:34 | 전체 15:18–15:34</b><br>행동: 하단 평균 5.23cm→1.53cm를 가리키며 읽는다.</div>
+<div class="pair"><p class="en">Every one of the six evaluated runs has lower error after correction.</p><p class="pron">발음: 에브리 원 어브 더 식스 이밸류에이티드 런즈 해즈 로우어 에러 애프터 커렉션.</p></div>
+<div class="pair"><p class="en">The arithmetic mean of the run-level RMSE values falls from about five point two three</p><p class="pron">발음: 디 애리스메틱 민 어브 더 런 레벌 알 엠 에스 이 밸류즈 폴즈 프럼 어바웃 파이브 포인트 투 쓰리</p></div>
+<div class="pair"><p class="en">centimeters to one point five three centimeters.</p><p class="pron">발음: 센티미터즈 투 원 포인트 파이브 쓰리 센티미터즈.</p></div>
+<div class="action"><b>구간: 장 안 00:34–00:55 | 전체 15:34–15:55</b><br>행동: 6회 결과이지 모든 환경의 성능 보장은 아니라고 정리한다.</div>
+<div class="pair"><p class="en">This average should not be confused with a single RMSE pooled over all position samples.</p><p class="pron">발음: 디스 애버리지 슈드 낫 비 컨퓨즈드 위드 어 싱글 알 엠 에스 이 풀드 오우버 올 퍼지션 샘플즈.</p></div>
+<div class="pair"><p class="en">The result supports the correction method under these two environments and noise settings.</p><p class="pron">발음: 더 리절트 서포츠 더 커렉션 메써드 언더 디즈 투 인바이런먼츠 앤드 노이즈 세팅즈.</p></div>
+<div class="pair"><p class="en">It is not a guarantee for repeated structures, larger noise, or arbitrary homes.</p><p class="pron">발음: 잇 이즈 낫 어 개런티 포어 리피티드 스트럭처즈, 라저 노이즈, 오어 아비트레리 호움즈.</p></div>
+</section>
+<section id="s20"><h2>슬라이드 20 | Planned Coverage vs. Real Coverage</h2><div class="time">제목 발음: 플랜드 커버리지 버서스 리얼 커버리지<br>전체 영상 15:55–16:50 / 이 장 55초</div>
+<div class="action"><b>구간: 장 안 00:00–00:22 | 전체 15:55–16:17</b><br>행동: 100% 행과 실제 청소율 행을 비교하며 시작한다.</div>
+<div class="pair"><p class="en">Completing the estimated map does not mean that the real floor has been fully cleaned.</p><p class="pron">발음: 컴플리팅 디 에스터메이티드 맵 더즈 낫 민 댓 더 리얼 플로어 해즈 빈 풀리 클린드.</p></div>
+<div class="pair"><p class="en">Areas missing from the map never become cleaning targets.</p><p class="pron">발음: 에어리어즈 미싱 프럼 더 맵 네버 비컴 클리닝 타깃츠.</p></div>
+<div class="pair"><p class="en">When we evaluate against the ground-truth cleanable samples,</p><p class="pron">발음: 웬 위 이밸류에이트 어겐스트 더 그라운드 트루쓰 클리너블 샘플즈,</p></div>
+<div class="pair"><p class="en">coverage ranges from about eighty-eight point five to ninety-three point one percent.</p><p class="pron">발음: 커버리지 레인지즈 프럼 어바웃 에이티 에이트 포인트 파이브 투 나인티 쓰리 포인트 원 퍼센트.</p></div>
+<div class="action"><b>구간: 장 안 00:22–00:32 | 전체 16:17–16:27</b><br>행동: 88.5~93.1%와 기본 사례 91.3%를 구분해서 읽는다.</div>
+<div class="pair"><p class="en">The reference example achieves about ninety-one point three percent.</p><p class="pron">발음: 더 레퍼런스 이그잼플 어치브즈 어바웃 나인티 원 포인트 쓰리 퍼센트.</p></div>
+<div class="pair"><p class="en">No collisions occur in the twenty-four estimated-map plans under these conditions.</p><p class="pron">발음: 노우 컬리전즈 어커 인 더 트웬티 포어 에스터메이티드 맵 플랜즈 언더 디즈 컨디션즈.</p></div>
+<div class="action"><b>구간: 장 안 00:32–00:55 | 전체 16:27–16:50</b><br>행동: 같은 지도에서 네 전략의 청소율이 같은 이유를 설명한다.</div>
+<div class="pair"><p class="en">For a given map, all four strategies complete the same planned target,</p><p class="pron">발음: 포어 어 기븐 맵, 올 포어 스트래터지즈 컴플리트 더 세임 플랜드 타깃,</p></div>
+<div class="pair"><p class="en">so their real coverage is also the same here.</p><p class="pron">발음: 소우 데어 리얼 커버리지 이즈 올소우 더 세임 히어.</p></div>
+<div class="pair"><p class="en">Their differences appear in travel and turn costs.</p><p class="pron">발음: 데어 디퍼런시즈 어피어 인 트래벌 앤드 턴 코스츠.</p></div>
+<div class="pair"><p class="en">The coverage loss should mainly be interpreted as missing-map information, not evidence that one strategy localizes better.</p><p class="pron">발음: 더 커버리지 로스 슈드 메인리 비 인터프러티드 애즈 미싱 맵 인퍼메이션, 낫 에비던스 댓 원 스트래터지 로우컬라이즈즈 베터.</p></div>
+</section>
+<section id="s21"><h2>슬라이드 21 | Scope, Validation, and Limitations</h2><div class="time">제목 발음: 스코우프, 밸러데이션, 앤드 리미테이션즈<br>전체 영상 16:50–17:40 / 이 장 50초</div>
+<div class="action"><b>구간: 장 안 00:00–00:14 | 전체 16:50–17:04</b><br>행동: 구현한 것과 제외한 것을 차례로 가리킨다.</div>
+<div class="pair"><p class="en">The implementation includes body collision checking, brush coverage, orientation-aware A-star, region decomposition, and local SLAM.</p><p class="pron">발음: 디 임플러멘테이션 인클루즈 바디 컬리전 체킹, 브러시 커버리지, 오리엔테이션 어웨어 에이 스타, 리전 디컴퍼지션, 앤드 로우컬 슬램.</p></div>
+<div class="pair"><p class="en">It excludes global loop closure, autonomous exploration, moving obstacles, and physical dock alignment.</p><p class="pron">발음: 잇 익스클루즈 글로우벌 루프 클로우저, 오타너머스 엑스플러레이션, 무빙 압스터클즈, 앤드 피지컬 닥 얼라인먼트.</p></div>
+<div class="action"><b>구간: 장 안 00:14–00:34 | 전체 17:04–17:24</b><br>행동: 36개 검사와 6회·48개 재검증을 구분해서 읽는다.</div>
+<div class="pair"><p class="en">Thirty-six tests pass, and a separate checker recalculates the saved position errors and forty-eight cleaning routes.</p><p class="pron">발음: 써티 식스 테스츠 패스, 앤드 어 세퍼럿 체커 리캘큘레이츠 더 세이브드 퍼지션 에러즈 앤드 포티 에이트 클리닝 루츠.</p></div>
+<div class="pair"><p class="en">Tests support implementation correctness within their scope, but they do not establish commercial reliability.</p><p class="pron">발음: 테스츠 서포트 임플러멘테이션 커렉트니스 위딘 데어 스코우프, 벗 데이 두 낫 이스태블리시 커머셜 릴라이어빌러티.</p></div>
+<div class="pair"><p class="en">The SLAM environments are limited, and exploration follows fixed commands.</p><p class="pron">발음: 더 슬램 인바이런먼츠 아 리미티드, 앤드 엑스플러레이션 팔로우즈 픽스트 커맨즈.</p></div>
+<div class="action"><b>구간: 장 안 00:34–00:50 | 전체 17:24–17:40</b><br>행동: 실물 적용에는 센서·제어 검증이 더 필요하다고 정리한다.</div>
+<div class="pair"><p class="en">Future evaluation should include more structures and noise conditions, explicit map accuracy and observation-rate metrics,</p><p class="pron">발음: 퓨처 이밸류에이션 슈드 인클루드 모어 스트럭처즈 앤드 노이즈 컨디션즈, 익스플리싯 맵 애큐러시 앤드 압저베이션 레이트 메트릭스,</p></div>
+<div class="pair"><p class="en">and execution-time localization errors.</p><p class="pron">발음: 앤드 엑시큐션 타임 로우컬러제이션 에러즈.</p></div>
+<div class="pair"><p class="en">Moving to hardware would also require sensor timing, calibration, and low-level motion control.</p><p class="pron">발음: 무빙 투 하드웨어 우드 올소우 리콰이어 센서 타이밍, 캘러브레이션, 앤드 로우 레벌 모우션 컨트롤.</p></div>
+</section>
+<section id="s22"><h2>슬라이드 22 | Conclusions</h2><div class="time">제목 발음: 컨클루전즈<br>전체 영상 17:40–18:30 / 이 장 50초</div>
+<div class="action"><b>구간: 장 안 00:00–00:16 | 전체 17:40–17:56</b><br>행동: 첫째 결론을 말하면서 청중을 본다.</div>
+<div class="pair"><p class="en">Our main conclusions are these.</p><p class="pron">발음: 아워 메인 컨클루전즈 아 디즈.</p></div>
+<div class="pair"><p class="en">First, cleaning strategy performance depends on floor structure and the cost of connecting regions.</p><p class="pron">발음: 퍼스트, 클리닝 스트래터지 퍼포먼스 디펜즈 온 플로어 스트럭처 앤드 더 코스트 어브 커넥팅 리전즈.</p></div>
+<div class="pair"><p class="en">Decomposition helps on the multi-room example, but nearest is faster on the furnished example.</p><p class="pron">발음: 디컴퍼지션 헬프스 온 더 멀티 룸 이그잼플, 벗 니어리스트 이즈 패스터 온 더 퍼니시트 이그잼플.</p></div>
+<div class="action"><b>구간: 장 안 00:16–00:36 | 전체 17:56–18:16</b><br>행동: 거리와 회전의 절충을 설명한다.</div>
+<div class="pair"><p class="en">Second, distance alone is not enough to explain task time when turning has a cost.</p><p class="pron">발음: 세컨드, 디스턴스 얼로운 이즈 낫 이너프 투 익스플레인 태스크 타임 웬 터닝 해즈 어 코스트.</p></div>
+<div class="pair"><p class="en">Third, better position correction does not automatically produce complete floor coverage.</p><p class="pron">발음: 써드, 베터 퍼지션 커렉션 더즈 낫 오터매티컬리 프러듀스 컴플리트 플로어 커버리지.</p></div>
+<div class="pair"><p class="en">If the map misses an area, the planner can finish successfully while leaving real floor uncleaned.</p><p class="pron">발음: 이프 더 맵 미시즈 언 에어리어, 더 플래너 캔 피니시 석세스펄리 와일 리빙 리얼 플로어 언클린드.</p></div>
+<div class="action"><b>구간: 장 안 00:36–00:50 | 전체 18:16–18:30</b><br>행동: 지도 누락과 실제 청소 면적을 연결해 마지막 결론을 또렷하게 말한다.</div>
+<div class="pair"><p class="en">We therefore need to evaluate position, map information, route cost, and real covered area together.</p><p class="pron">발음: 위 데어포어 니드 투 이밸류에이트 퍼지션, 맵 인퍼메이션, 루트 코스트, 앤드 리얼 커버드 에어리어 터게더.</p></div>
+<div class="pair"><p class="en">The purpose of this project is to make those relationships measurable in a reproducible simulation.</p><p class="pron">발음: 더 퍼퍼스 어브 디스 프라젝트 이즈 투 메이크 도우즈 릴레이션십스 메저러블 인 어 리프러듀서블 시뮬레이션.</p></div>
+</section>
+<section id="s23"><h2>슬라이드 23 | References and Experimental Data</h2><div class="time">제목 발음: 레퍼런시즈 앤드 익스페러멘털 데이터<br>전체 영상 18:30–18:55 / 이 장 25초</div>
+<div class="action"><b>구간: 장 안 00:00–00:06 | 전체 18:30–18:36</b><br>행동: 출처와 원자료가 제공된다고 안내한다.</div>
+<div class="pair"><p class="en">The academic and product references are listed in the speaker notes.</p><p class="pron">발음: 디 애커데믹 앤드 프라덕트 레퍼런시즈 아 리스티드 인 더 스피커 노우츠.</p></div>
+<div class="action"><b>구간: 장 안 00:06–00:18 | 전체 18:36–18:48</b><br>행동: AI 도움과 실제 실행 수치 사용 사실을 읽는다.</div>
+<div class="pair"><p class="en">Our project also includes the experimental conditions, CSV results, maps, and saved routes.</p><p class="pron">발음: 아워 프라젝트 올소우 인클루즈 디 익스페리멘털 컨디션즈, 씨 에스 브이 리절츠, 맵스, 앤드 세이브드 루츠.</p></div>
+<div class="pair"><p class="en">OpenAI Codex assisted with implementation, documentation, and experimental tools.</p><p class="pron">발음: 오픈 에이아이 코우덱스 어시스티드 위드 임플러멘테이션, 다큐먼테이션, 앤드 익스페리멘털 툴즈.</p></div>
+<div class="action"><b>구간: 장 안 00:18–00:25 | 전체 18:48–18:55</b><br>행동: 감사 인사 후 1~2초 화면을 유지하고 녹화를 종료한다.</div>
+<div class="pair"><p class="en">The reported numbers come from actual program execution.</p><p class="pron">발음: 더 리포티드 넘버즈 컴 프럼 액추얼 프로우그램 엑시큐션.</p></div>
+<div class="pair"><p class="en">Thank you for listening.</p><p class="pron">발음: 쌩크 유 포어 리스닝.</p></div>
+</section>
+</html>
